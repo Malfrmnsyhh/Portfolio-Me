@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { projects } from "@/data/projects";
-import { ProjectCard } from "@/components/ui/ProjectCard";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
+import { SecondaryProjectCard } from "@/components/sections/projects/SecondaryProjectCard";
 import { CategoryFilter } from "@/components/ui/CategoryFilter";
+import { SectionContainer } from "@/components/ui/SectionContainer";
+import { projects } from "@/data/projects";
+import { paperLiftSpring } from "@/lib/motion";
 
 export function ProjectsClient() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -17,65 +19,74 @@ export function ProjectsClient() {
   });
 
   return (
-    <div className="min-h-screen pt-12 pb-32 md:pb-20 px-6 md:px-8">
-      <div className="mx-auto max-w-[1200px]">
+    <main className="min-h-screen bg-notebook-paper pb-32 md:pb-20">
+      <SectionContainer spacing="compact" ariaLabelledBy="all-projects-heading">
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-10 flex flex-col items-start gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors mb-6 group"
+            className="inline-flex min-h-11 items-center gap-2 rounded-[6px] border-[1.5px] border-border-crisp bg-bg-surface-card px-4 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary hover:bg-bg-chrome-bar focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp"
           >
-            <ArrowLeft
-              size={16}
-              className="transition-transform group-hover:-translate-x-1"
-            />
-            Back to Home
+            <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />
+            <span>BACK TO HOME</span>
           </Link>
-          <h1 className="font-heading text-4xl md:text-5xl font-bold text-[var(--text-primary)] mb-4">
-            All Projects
-          </h1>
-          <p className="text-lg text-[var(--text-secondary)] max-w-2xl">
-            A collection of projects that I have created
-          </p>
+
+          <div className="flex w-full flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="flex flex-col gap-2">
+              <span className="type-ui-mono-meta text-ink-secondary">
+                ARCHIVE // COMPLETE CATALOG
+              </span>
+              <h1
+                id="all-projects-heading"
+                className="type-section-h1 text-ink-primary"
+              >
+                ALL PROJECTS
+              </h1>
+              <p className="type-body-regular max-w-2xl text-ink-secondary">
+                Enterprise data-center tools, cross-platform monorepos, applied
+                machine learning models, and web/desktop systems built to ship.
+              </p>
+            </div>
+
+            <span className="inline-flex shrink-0 items-center rounded-[2px] border border-border-crisp bg-note-cream px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.06em] tabular-nums text-ink-primary">
+              {filteredProjects.length} OF {projects.length} WORKS
+            </span>
+          </div>
         </div>
 
-        {/* Filters */}
+        {/* Category Filters */}
         <CategoryFilter
           activeCategory={activeCategory}
           setActiveCategory={setActiveCategory}
         />
 
-        {/* Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
+        {/* Editorial Project Grid */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, idx) => (
+            {filteredProjects.map((project) => (
               <motion.div
                 key={project.slug}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={paperLiftSpring}
+                className="h-full"
               >
-                <ProjectCard project={project} idx={idx} />
+                <SecondaryProjectCard project={project} />
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         {filteredProjects.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-20 text-[var(--text-muted)]"
-          >
-            No projects found in this category.
-          </motion.div>
+          <div className="mt-8 rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card p-10 text-center">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-secondary">
+              NO PROJECTS FOUND IN THIS CATEGORY.
+            </p>
+          </div>
         )}
-      </div>
-    </div>
+      </SectionContainer>
+    </main>
   );
 }
