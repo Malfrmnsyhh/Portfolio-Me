@@ -3,9 +3,19 @@
 import type { MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { buttonHover, buttonTap, tactileSpring } from "@/lib/motion";
+import {
+  buttonHover,
+  buttonTap,
+  scrollSpring,
+  tactileSpring,
+} from "@/lib/motion";
 import {
   DESKTOP_NAV_CTA,
   DESKTOP_NAV_TABS,
@@ -18,6 +28,9 @@ import { cn } from "@/lib/utils";
 export function DesktopNavbar() {
   const pathname = usePathname() ?? "/";
   const activeSection = useActiveSection(LANDING_SECTION_IDS);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, scrollSpring);
 
   const handleNavClick = (
     event: MouseEvent<HTMLAnchorElement>,
@@ -100,6 +113,13 @@ export function DesktopNavbar() {
           </motion.div>
         </div>
       </div>
+
+      {/* Retro Reading Progress Indicator (Desktop Only, Compositor scaleX) */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress }}
+        className="pointer-events-none absolute inset-x-0 -bottom-[1.5px] h-[3px] origin-left bg-folder-yellow will-change-transform"
+      />
     </header>
   );
 }
