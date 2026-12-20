@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { KpiStickyGrid } from "@/components/sections/about/KpiStickyGrid";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { SkillPill } from "@/components/ui/SkillPill";
 import { ABOUT_PROFILE } from "@/data/profile";
@@ -106,6 +107,9 @@ export function About() {
           </div>
         </motion.div>
       </motion.div>
+
+      {/* Bottom KPI Strip: 4 Tilted Pastel Sticky-Note Metric Cards */}
+      <KpiStickyGrid />
     </SectionContainer>
   );
 }
