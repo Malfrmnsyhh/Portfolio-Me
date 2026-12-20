@@ -1,18 +1,37 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Anton,
+  Caveat,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
+import { Navbar } from "@/components/sections/Navbar";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const anton = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -54,10 +73,13 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${plusJakartaSans.variable}`}
+      className={`${anton.variable} ${caveat.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
-      <body className="min-h-screen">
-        <Providers>{children}</Providers>
+      <body className="min-h-dvh bg-bg-paper text-ink-primary font-sans antialiased">
+        <Providers>
+          <Navbar />
+          {children}
+        </Providers>
       </body>
     </html>
   );

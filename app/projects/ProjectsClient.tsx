@@ -17,7 +17,7 @@ export function ProjectsClient() {
   });
 
   return (
-    <div className="min-h-screen pt-12 pb-20 px-6 md:px-8">
+    <div className="min-h-screen pt-12 pb-32 md:pb-20 px-6 md:px-8">
       <div className="mx-auto max-w-[1200px]">
         {/* Header */}
         <div className="mb-12">

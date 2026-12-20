@@ -13,7 +13,7 @@ const socials = [
   {
     id: "footer-github",
     label: "GitHub",
-    icon: (props: any) => (
+    icon: (props: { size?: number; className?: string }) => (
       <Icon
         icon="simple-icons:github"
         width={props.size}
@@ -26,7 +26,7 @@ const socials = [
   {
     id: "footer-linkedin",
     label: "LinkedIn",
-    icon: (props: any) => (
+    icon: (props: { size?: number; className?: string }) => (
       <Icon
         icon="simple-icons:linkedin"
         width={props.size}
@@ -45,7 +45,7 @@ const socials = [
   {
     id: "footer-instagram",
     label: "Instagram",
-    icon: (props: any) => (
+    icon: (props: { size?: number; className?: string }) => (
       <Icon
         icon="simple-icons:instagram"
         width={props.size}
@@ -66,7 +66,7 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--border)] pt-10 pb-25 md:pb-10">
+    <footer className="border-t border-[var(--border)] pt-10 pb-28 md:pb-10">
       <div className="mx-auto max-w-[1200px] px-6 md:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Left: Logo + copyright */}
