@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion } from "framer-motion";
-import { noteTilt } from "@/lib/motion";
+import { useSyncExternalStore, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { noteTilt, stickerDrag } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export type StickyNoteColor = "yellow" | "blue" | "mint" | "pink" | "cream";
@@ -14,8 +14,27 @@ export interface StickyNoteProps {
   variant?: StickyNoteVariant;
   tilt?: StickyNoteTilt;
   interactive?: boolean;
+  draggable?: boolean;
   className?: string;
   children: ReactNode;
+}
+
+const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
+
+function subscribeFinePointer(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const media = window.matchMedia(FINE_POINTER_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function getFinePointerSnapshot() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia(FINE_POINTER_QUERY).matches;
+}
+
+function getFinePointerServerSnapshot() {
+  return false;
 }
 
 const colorClasses: Record<StickyNoteColor, string> = {
@@ -33,14 +52,25 @@ const variantClasses: Record<StickyNoteVariant, string> = {
   card: "rounded-[2px] border-[1.5px] border-border-crisp p-6 shadow-paper",
 };
 
+const DRAG_CONSTRAINTS = { top: -36, bottom: 36, left: -36, right: 36 } as const;
+
 export function StickyNote({
   color = "yellow",
   variant = "card",
   tilt = 0,
   interactive = true,
+  draggable = false,
   className,
   children,
 }: StickyNoteProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const isFinePointer = useSyncExternalStore(
+    subscribeFinePointer,
+    getFinePointerSnapshot,
+    getFinePointerServerSnapshot
+  );
+
+  const canDrag = draggable && isFinePointer && !prefersReducedMotion;
   const tiltProps = noteTilt(tilt);
 
   return (
@@ -48,10 +78,26 @@ export function StickyNote({
       initial={tiltProps.initial}
       whileHover={interactive ? tiltProps.whileHover : undefined}
       whileTap={interactive ? tiltProps.whileTap : undefined}
+      drag={canDrag}
+      dragSnapToOrigin={canDrag}
+      dragElastic={canDrag ? 0.2 : undefined}
+      dragConstraints={canDrag ? DRAG_CONSTRAINTS : undefined}
+      dragTransition={
+        canDrag ? { bounceStiffness: 380, bounceDamping: 22 } : undefined
+      }
+      whileDrag={
+        canDrag
+          ? {
+              ...stickerDrag,
+              boxShadow: "0 14px 28px rgba(20, 20, 20, 0.16)",
+            }
+          : undefined
+      }
       className={cn(
         "relative will-change-transform",
         colorClasses[color],
         variantClasses[variant],
+        canDrag && "cursor-grab select-none active:cursor-grabbing",
         className
       )}
     >

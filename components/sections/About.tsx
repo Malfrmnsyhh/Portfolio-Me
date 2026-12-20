@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { KpiStickyGrid } from "@/components/sections/about/KpiStickyGrid";
+import { HandDrawnAccent } from "@/components/ui/HandDrawnAccent";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { SkillPill } from "@/components/ui/SkillPill";
 import { ABOUT_PROFILE } from "@/data/profile";
@@ -82,7 +83,13 @@ export function About() {
             </span>
 
             <p className="type-note-large mt-5 text-ink-primary">
-              {ABOUT_PROFILE.handwrittenNarrative}
+              I learn best by{" "}
+              <HandDrawnAccent variant="underline">
+                shipping real software
+              </HandDrawnAccent>{" "}
+              — starting from digitalizing my family&apos;s traditional herbal
+              medicine (jamu) business to building enterprise data-center
+              systems and applied machine learning.
             </p>
 
             <p className="type-body-regular mt-4 text-ink-secondary">

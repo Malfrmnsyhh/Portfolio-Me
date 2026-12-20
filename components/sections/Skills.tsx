@@ -11,7 +11,16 @@ import {
 } from "lucide-react";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { toolkitCategories, type ToolkitHeaderTone } from "@/data/toolkit";
-import { fadeUpItem, paperHover, staggerContainer, viewportOnce } from "@/lib/motion";
+import {
+  chipFadeItem,
+  chipPopHover,
+  chipStaggerContainer,
+  fadeUpItem,
+  paperHover,
+  retroPressTap,
+  staggerContainer,
+  viewportOnce,
+} from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const HEADER_COLOR_CLASS: Record<ToolkitHeaderTone, string> = {
@@ -107,17 +116,26 @@ export function Skills() {
                 </span>
               </div>
 
-              {/* Scannable Stack Chips */}
-              <ul className="flex flex-wrap gap-2 p-5">
+              {/* Scannable Tactile Stack Chips */}
+              <motion.ul
+                variants={chipStaggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                className="flex flex-wrap gap-2 p-5"
+              >
                 {category.items.map((item) => (
-                  <li
+                  <motion.li
                     key={item}
-                    className="inline-flex min-h-[34px] max-w-full items-center rounded-[4px] border border-ink-secondary bg-bg-paper px-3 py-1.5 font-mono text-[13px] font-medium leading-snug text-ink-primary"
+                    variants={chipFadeItem}
+                    whileHover={chipPopHover}
+                    whileTap={retroPressTap}
+                    className="inline-flex min-h-[34px] max-w-full cursor-default items-center rounded-[4px] border border-ink-secondary bg-bg-paper px-3 py-1.5 font-mono text-[13px] font-medium leading-snug text-ink-primary select-none will-change-transform hover:bg-note-yellow/45"
                   >
                     {item}
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
             </motion.article>
           );
         })}

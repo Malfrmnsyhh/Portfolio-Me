@@ -62,7 +62,7 @@ export function PolaroidFrame({
       whileHover={interactive ? tiltProps.whileHover : undefined}
       whileTap={interactive ? tiltProps.whileTap : undefined}
       className={cn(
-        "relative w-full rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card p-3 pb-5 shadow-paper will-change-transform",
+        "group relative w-full rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card p-3 pb-5 shadow-paper will-change-transform",
         className
       )}
     >
@@ -71,7 +71,7 @@ export function PolaroidFrame({
         <span
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 -rotate-2 rounded-[2px] border border-border-crisp/80 opacity-95",
+            "pointer-events-none absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 -rotate-2 rounded-[2px] border border-border-crisp/80 opacity-95 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:-rotate-1",
             tapeClasses[tapeColor]
           )}
         />

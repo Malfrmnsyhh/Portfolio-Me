@@ -21,6 +21,7 @@ export function KpiStickyGrid() {
             color={metric.color}
             variant="metric"
             tilt={metric.tilt}
+            draggable
             className="h-full min-h-[124px] p-4 sm:min-h-[140px] sm:p-5"
           >
             <p className="font-display text-4xl leading-none tracking-[-0.02em] tabular-nums text-ink-primary sm:text-[44px] md:text-5xl">
