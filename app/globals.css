@@ -4,104 +4,183 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Light Theme / Default */
-:root, .light {
-  --background:       #F4F9F9;
-  --surface:          #E5F2F2;
-  --border:           #CCE5E5;
-  --border-subtle:    #D8EEEE;
-  --text-primary:     #002029;
-  --text-secondary:   #005066;
-  --text-muted:       #007A8F;
-  --accent:           #00A3AD;
-  --accent-hover:     #008A93;
-  --accent-subtle:    rgba(0, 163, 173, 0.1);
-  --surface-hover:    #D8ECEC;
-  --shadow:           rgba(0, 32, 41, 0.12);
-  --shadow-accent:    rgba(0, 163, 173, 0.15);
-  --glass:            rgba(228, 242, 242, 0.8);
-  --glass-border:     rgba(0, 163, 173, 0.2);
+/* ==========================================================================
+   Portfolio v3 — Tactile Digital Scrapbook / Editorial Notebook
+   1:1 Token Mapping to DESIGN.md & FigCraft "00 — Design System"
+   ========================================================================== */
 
-  /* shadcn light variables mapping */
-  --foreground:          #002029;
-  --card:                #E5F2F2;
-  --card-foreground:     #002029;
-  --popover:             #E5F2F2;
-  --popover-foreground:    #002029;
-  --primary:             #00A3AD;
-  --primary-foreground:    #F4F9F9;
-  --secondary:           #CCE5E5;
-  --secondary-foreground:  #002029;
-  --muted:               #D8EEEE;
-  --muted-foreground:    #005066;
-  --accent-foreground:   #002029;
-  --destructive:         #d93838;
-  --input:               #CCE5E5;
-  --ring:                #00A3AD;
-  --radius:              0.625rem;
+:root,
+.light {
+  /* Paper & Surface */
+  --bg-paper: #F8F7F4;
+  --bg-paper-line: #E8E6DF;
+  --bg-surface-card: #FFFFFF;
+  --bg-chrome-bar: #F2F1EC;
+  --bg-placeholder: #E5E2D9;
+
+  /* Ink & Neutrals */
+  --ink-primary: #141414;
+  --ink-secondary: #4A4A46;
+  --ink-muted: #7A7A72;
+  --border-crisp: #141414;
+  --border-subtle: #DCDAD2;
+
+  /* Folder & High-Contrast Surfaces */
+  --folder-dark: #18181B;
+  --folder-yellow: #F4C430;
+  --folder-blue-tab: #3B82F6;
+
+  /* Pastel Sticky Notes & Washi Tape */
+  --note-yellow: #FCE38A;
+  --note-blue: #A8D1FF;
+  --note-mint: #9EE6CF;
+  --note-pink: #F7B2D9;
+  --note-cream: #F5E6C4;
+
+  /* Solid Skill Pills */
+  --pill-amber: #F2C94C;
+  --pill-green: #27AE60;
+  --pill-pink: #EB5792;
+  --pill-blue: #2F6FED;
+
+  /* Retro Window Chrome Dots */
+  --chrome-red: #FF5F56;
+  --chrome-yellow: #FFBD2E;
+  --chrome-green: #27C93F;
+
+  /* Elevation & Shadows */
+  --shadow-paper: 0 4px 12px rgba(20, 20, 20, 0.08);
+  --shadow-pill-nav: 0 6px 16px rgba(20, 20, 20, 0.12);
+  --shadow-tactile: 3px 3px 0px #141414;
+
+  /* Spacing & Layout Constants */
+  --notebook-line: 32px;
+  --container-max: 1200px;
+  --gutter: 24px;
+  --margin-desktop: 120px;
+  --mobile-padding: 20px;
+  --section-gap-mobile: 72px;
+
+  /* Legacy & shadcn/ui Variable Aliases (Preserves untouched v2 pages cleanly) */
+  --font-geist-sans: var(--font-plus-jakarta-sans);
+  --background: var(--bg-paper);
+  --surface: var(--bg-surface-card);
+  --border: var(--border-crisp);
+  --text-primary: var(--ink-primary);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-secondary);
+  --accent: var(--folder-yellow);
+  --accent-hover: #E0B224;
+  --accent-subtle: var(--note-yellow);
+  --surface-hover: var(--bg-chrome-bar);
+  --shadow: rgba(20, 20, 20, 0.08);
+  --shadow-accent: rgba(244, 196, 48, 0.25);
+  --glass: rgba(248, 247, 244, 0.92);
+  --glass-border: rgba(20, 20, 20, 0.18);
+
+  --foreground: var(--ink-primary);
+  --card: var(--bg-surface-card);
+  --card-foreground: var(--ink-primary);
+  --popover: var(--bg-surface-card);
+  --popover-foreground: var(--ink-primary);
+  --primary: var(--ink-primary);
+  --primary-foreground: var(--bg-surface-card);
+  --secondary: var(--bg-chrome-bar);
+  --secondary-foreground: var(--ink-primary);
+  --muted: var(--bg-chrome-bar);
+  --muted-foreground: var(--ink-secondary);
+  --accent-foreground: var(--ink-primary);
+  --destructive: #D93838;
+  --input: var(--border-subtle);
+  --ring: var(--ink-primary);
+  --radius: 0.375rem;
 }
 
-/* Dark Theme  */
-.dark {
-  --background:       #002029;
-  --surface:          #00303D;
-  --border:           #004052;
-  --border-subtle:    #003040;
-  --text-primary:     #E8F4F6;
-  --text-secondary:   #7DB9C5;
-  --text-muted:       #4A8A99;
-  --accent:           #00A3AD;
-  --accent-hover:     #00BCC8;
-  --accent-subtle:    rgba(0, 163, 173, 0.12);
-  --surface-hover:    #003A4A;
-  --shadow:           rgba(0, 0, 0, 0.4);
-  --shadow-accent:    rgba(0, 163, 173, 0.2);
-  --glass:            rgba(0, 48, 61, 0.7);
-  --glass-border:     rgba(0, 163, 173, 0.15);
-
-  /* shadcn dark variables mapping */
-  --foreground:          #E8F4F6;
-  --card:                #00303D;
-  --card-foreground:     #E8F4F6;
-  --popover:             #00303D;
-  --popover-foreground:    #E8F4F6;
-  --primary:             #00A3AD;
-  --primary-foreground:    #002029;
-  --secondary:           #004052;
-  --secondary-foreground:  #E8F4F6;
-  --muted:               #003040;
-  --muted-foreground:    #7DB9C5;
-  --accent-foreground:   #E8F4F6;
-  --destructive:         #ff4d4d;
-  --input:               #004052;
-  --ring:                #00A3AD;
-}
-
-/* Tailwind v4 Theme Tokens */
+/* Tailwind CSS v4 Theme Tokens */
 @theme inline {
-  --color-background:    var(--background);
-  --color-surface:       var(--surface);
-  --color-border:        var(--border);
-  --color-text-primary:  var(--text-primary);
+  /* Semantic Colors — 1:1 with DESIGN.md */
+  --color-bg-paper: var(--bg-paper);
+  --color-bg-paper-line: var(--bg-paper-line);
+  --color-bg-surface-card: var(--bg-surface-card);
+  --color-bg-chrome-bar: var(--bg-chrome-bar);
+  --color-bg-placeholder: var(--bg-placeholder);
+
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-border-crisp: var(--border-crisp);
+  --color-border-subtle: var(--border-subtle);
+
+  --color-folder-dark: var(--folder-dark);
+  --color-folder-yellow: var(--folder-yellow);
+  --color-folder-blue-tab: var(--folder-blue-tab);
+
+  --color-note-yellow: var(--note-yellow);
+  --color-note-blue: var(--note-blue);
+  --color-note-mint: var(--note-mint);
+  --color-note-pink: var(--note-pink);
+  --color-note-cream: var(--note-cream);
+
+  --color-pill-amber: var(--pill-amber);
+  --color-pill-green: var(--pill-green);
+  --color-pill-pink: var(--pill-pink);
+  --color-pill-blue: var(--pill-blue);
+
+  --color-chrome-red: var(--chrome-red);
+  --color-chrome-yellow: var(--chrome-yellow);
+  --color-chrome-green: var(--chrome-green);
+
+  /* Legacy Aliases */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
-  --color-text-muted:    var(--text-muted);
-  --color-accent:        var(--accent);
-  --color-accent-hover:  var(--accent-hover);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
 
-  --font-heading:          var(--font-sans);
-  --font-body:           var(--font-geist-sans);
-  --font-sans:          var(--font-sans);
+  /* Typography Families */
+  --font-display: var(--font-anton), "Oswald", "Bebas Neue", sans-serif;
+  --font-handwritten: var(--font-caveat), "Patrick Hand", cursive;
+  --font-sans: var(--font-plus-jakarta-sans), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-display);
+  --font-body: var(--font-sans);
 
-  --radius-sm:          calc(var(--radius) * 0.6);
-  --radius-md:          calc(var(--radius) * 0.8);
-  --radius-lg:          var(--radius);
-  --radius-xl:          calc(var(--radius) * 1.4);
-  --radius-2xl:          calc(var(--radius) * 1.8);
-  --radius-3xl:          calc(var(--radius) * 2.2);
-  --radius-4xl:          calc(var(--radius) * 2.6);
+  /* Corner Radii — 1:1 with DESIGN.md */
+  --radius-sharp: 0px;
+  --radius-note: 2px;
+  --radius-pill: 4px;
+  --radius-button: 6px;
+  --radius-folder-tab: 8px;
+  --radius-pill-nav: 999px;
+
+  /* Compatibility shadcn radii */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  /* Shadows */
+  --shadow-paper: var(--shadow-paper);
+  --shadow-pill-nav: var(--shadow-pill-nav);
+  --shadow-tactile: var(--shadow-tactile);
+
+  /* Layout & Spacing Tokens */
+  --spacing-notebook-line: 32px;
+  --spacing-gutter: 24px;
+  --spacing-margin-desktop: 120px;
+  --spacing-container-max: 1200px;
+  --spacing-mobile-padding: 20px;
+  --spacing-section-gap-mobile: 72px;
 }
 
-/* Base  */
+/* ==========================================================================
+   Base & Document Rhythm
+   ========================================================================== */
+
 *,
 *::before,
 *::after {
@@ -111,68 +190,218 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
-  line-height: 1.6;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: clip;
 }
 
-/* Custom Scrollbar  */
+/* Custom Editorial Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--bg-paper);
+  border-left: 1px solid var(--border-subtle);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 3px;
+  background: var(--ink-secondary);
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--ink-primary);
 }
 
-/* Selection */
+/* Text Selection */
 ::selection {
-  background: var(--accent-subtle);
-  color: var(--accent);
+  background-color: var(--note-yellow);
+  color: var(--ink-primary);
 }
 
-/* Focus visible */
+/* Accessible High-Contrast Focus Ring */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--border-crisp);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
-/* Heading font override */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
-  color: var(--text-primary);
-  font-weight: 700;
-  line-height: 1.15;
+/* Smooth non-layout interactive color transitions */
+a,
+button,
+input,
+textarea {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
 }
 
-/* Transition all theme-aware colors */
-a, button, input, textarea {
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+/* ==========================================================================
+   Editorial Notebook Surfaces & Typography Utilities
+   ========================================================================== */
+
+@layer utilities {
+  /* Ruled 32px Horizontal Notebook Paper Grid */
+  .bg-notebook-paper {
+    background-color: var(--bg-paper);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      var(--bg-paper-line) 31px,
+      var(--bg-paper-line) 32px
+    );
+    background-size: 100% 32px;
+  }
+
+  /* Crisp Tactile Borders & Shadows */
+  .border-crisp {
+    border: 1.5px solid var(--border-crisp);
+  }
+
+  .border-crisp-thin {
+    border: 1px solid var(--border-crisp);
+  }
+
+  .shadow-paper {
+    box-shadow: var(--shadow-paper);
+  }
+
+  .shadow-pill-nav {
+    box-shadow: var(--shadow-pill-nav);
+  }
+
+  .shadow-tactile {
+    box-shadow: var(--shadow-tactile);
+  }
+
+  /* 3-Tier Typography Scale (Responsive Mobile 390px -> Desktop 1440px) */
+  .type-display-hero {
+    font-family: var(--font-display);
+    font-size: 3.75rem; /* 60px mobile */
+    line-height: 0.95;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .type-display-hero {
+      font-size: 6rem; /* 96px desktop */
+    }
+  }
+
+  .type-section-h1 {
+    font-family: var(--font-display);
+    font-size: 2.75rem; /* 44px mobile */
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .type-section-h1 {
+      font-size: 4rem; /* 64px desktop */
+    }
+  }
+
+  .type-project-h2 {
+    font-family: var(--font-display);
+    font-size: 1.875rem; /* 30px mobile */
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .type-project-h2 {
+      font-size: 2.5rem; /* 40px desktop */
+    }
+  }
+
+  .type-note-large {
+    font-family: var(--font-handwritten);
+    font-size: 1.375rem; /* 22px mobile */
+    line-height: 1.35;
+    font-weight: 400;
+  }
+
+  @media (min-width: 768px) {
+    .type-note-large {
+      font-size: 1.625rem; /* 26px desktop */
+    }
+  }
+
+  .type-note-caption {
+    font-family: var(--font-handwritten);
+    font-size: 1.125rem; /* 18px */
+    line-height: 1.3;
+    font-weight: 400;
+  }
+
+  .type-lead-statement {
+    font-family: var(--font-sans);
+    font-size: 1.125rem; /* 18px mobile */
+    line-height: 1.45;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 768px) {
+    .type-lead-statement {
+      font-size: 1.5rem; /* 24px desktop */
+      line-height: 1.4;
+    }
+  }
+
+  .type-body-regular {
+    font-family: var(--font-sans);
+    font-size: 1rem; /* 16px strict minimum */
+    line-height: 1.65;
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+
+  .type-ui-mono-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem; /* 12px */
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 @layer base {
   * {
-    border-color: var(--border);
+    border-color: var(--border-subtle);
   }
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-  }
+
   html {
-    font-family: var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
   }
 }
