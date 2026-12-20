@@ -236,7 +236,10 @@ export function FeaturedFolderCard({
   return (
     <motion.div
       variants={fadeUpItem}
-      className={cn("relative", index === 0 ? "z-10 hover:z-30" : "z-20 hover:z-30")}
+      className={cn(
+        "relative focus-within:z-30",
+        index === 0 ? "z-10 hover:z-30" : "z-20 hover:z-30"
+      )}
     >
       <FolderCard
         theme={config.theme}

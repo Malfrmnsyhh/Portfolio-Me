@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { paperLiftSpring } from "@/lib/motion";
+import { folderPeekHover } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export type FolderCardTheme = "dark" | "yellow";
@@ -59,11 +59,9 @@ export function FolderCard({
 
   return (
     <motion.article
-      whileHover={
-        interactive ? { y: -3, transition: paperLiftSpring } : undefined
-      }
+      whileHover={interactive ? folderPeekHover : undefined}
       className={cn(
-        "relative w-full will-change-transform",
+        "group relative w-full will-change-transform",
         stacked && "-mt-3.5 md:-mt-5",
         className
       )}
@@ -77,7 +75,7 @@ export function FolderCard({
       >
         <div
           className={cn(
-            "relative z-10 -mb-[1.5px] inline-flex min-h-9 items-center rounded-t-[8px] border-[1.5px] border-b-0 border-border-crisp px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.06em]",
+            "relative z-10 -mb-[1.5px] inline-flex min-h-9 items-center rounded-t-[8px] border-[1.5px] border-b-0 border-border-crisp px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.06em] transition-transform duration-150 group-hover:-translate-y-0.5",
             tabColorClasses[resolvedTabColor]
           )}
         >
