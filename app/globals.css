@@ -239,6 +239,17 @@ body {
   border-radius: 2px;
 }
 
+/* Native Modal Dialog Scroll Containment & Backdrop */
+dialog.cert-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.cert-dialog::backdrop {
+  background-color: rgba(20, 20, 20, 0.58);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 /* Smooth non-layout interactive color transitions */
 a,
 button,
