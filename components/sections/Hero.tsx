@@ -3,6 +3,7 @@
 import type { MouseEvent } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { HeroPolaroid } from "@/components/sections/hero/HeroPolaroid";
 import { Button } from "@/components/ui/Button";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { StickyNote } from "@/components/ui/StickyNote";
@@ -129,8 +130,10 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right Column (5 Cols Desktop): Portrait Stage (wired in Step 4) */}
-        <div className="flex justify-center lg:col-span-5 lg:justify-end" />
+        {/* Right Column (5 Cols Desktop): 4:5 Polaroid Portrait */}
+        <div className="flex justify-center pt-2 lg:col-span-5 lg:justify-end lg:pt-0">
+          <HeroPolaroid />
+        </div>
       </div>
     </SectionContainer>
   );
