@@ -1,17 +1,21 @@
-import type { StickyNoteColor } from "@/components/ui/StickyNote";
+export type ToolkitHeaderTone =
+  | "blue"
+  | "yellow"
+  | "mint"
+  | "cream"
+  | "chrome"
+  | "pink";
 
 export interface ToolkitCategory {
   id: string;
-  index: string;
   title: string;
-  headerColor: Exclude<StickyNoteColor, "cream">;
+  headerColor: ToolkitHeaderTone;
   items: readonly string[];
 }
 
 export const toolkitCategories: readonly ToolkitCategory[] = [
   {
     id: "frontend-mobile",
-    index: "01",
     title: "FRONTEND & MOBILE",
     headerColor: "blue",
     items: [
@@ -24,9 +28,8 @@ export const toolkitCategories: readonly ToolkitCategory[] = [
     ],
   },
   {
-    id: "backend-infra",
-    index: "02",
-    title: "BACKEND & INFRA",
+    id: "backend-api",
+    title: "BACKEND & API",
     headerColor: "yellow",
     items: [
       "Laravel",
@@ -37,13 +40,12 @@ export const toolkitCategories: readonly ToolkitCategory[] = [
       "MySQL",
       "Prisma ORM",
       "Supabase",
-      "Docker",
       "REST API",
+      "Swagger / OpenAPI",
     ],
   },
   {
     id: "ml-data-science",
-    index: "03",
     title: "ML & DATA SCIENCE",
     headerColor: "mint",
     items: [
@@ -57,17 +59,43 @@ export const toolkitCategories: readonly ToolkitCategory[] = [
     ],
   },
   {
-    id: "design-workflow",
-    index: "04",
-    title: "DESIGN & WORKFLOW",
+    id: "devops-infra",
+    title: "DEVOPS & INFRASTRUCTURE",
+    headerColor: "cream",
+    items: [
+      "Docker",
+      "GitHub Actions",
+      "Git & GitHub",
+      "Linux Server / VPS",
+      "Nginx",
+      "Postman",
+      "Vercel",
+    ],
+  },
+  {
+    id: "networking-ipam",
+    title: "NETWORKING & IPAM",
+    headerColor: "chrome",
+    items: [
+      "GNS3",
+      "MikroTik",
+      "Cisco",
+      "IPAM",
+      "Network Topology Design",
+      "Routing & Subnetting",
+      "WinBox / Wireshark",
+    ],
+  },
+  {
+    id: "design-qa-workflow",
+    title: "DESIGN & QA WORKFLOW",
     headerColor: "pink",
     items: [
       "Figma",
-      "Git & GitHub",
+      "UI/UX Design Systems",
       "PHPUnit & Jest",
-      "Postman",
-      "Linux / Nginx",
-      "Vercel",
+      "Zod Validation",
+      "Atomic Git Flow",
     ],
   },
 ] as const;
