@@ -1,81 +1,114 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Icon } from "@iconify/react";
-import { Plug } from "lucide-react";
-import { skills } from "@/data/skills";
-import LogoLoop, { LogoItem } from "@/components/ui/LogoLoop";
+import { BrainCircuit, Layout, Server, Wrench } from "lucide-react";
+import { SectionContainer } from "@/components/ui/SectionContainer";
+import { toolkitCategories, type ToolkitCategory } from "@/data/toolkit";
+import { fadeUpItem, paperHover, staggerContainer, viewportOnce } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
-const fadeUp = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-60px" },
+const HEADER_COLOR_CLASS: Record<ToolkitCategory["headerColor"], string> = {
+  blue: "bg-note-blue",
+  yellow: "bg-note-yellow",
+  mint: "bg-note-mint",
+  pink: "bg-note-pink",
+};
+
+const CATEGORY_ICON_MAP: Record<string, typeof Layout> = {
+  "frontend-mobile": Layout,
+  "backend-infra": Server,
+  "ml-data-science": BrainCircuit,
+  "design-workflow": Wrench,
 };
 
 export function Skills() {
-  // Split categories into two groups for two loops
-  const group1 = skills.slice(0, 3).flatMap((cat) => cat.items);
-  const group2 = skills.slice(3, 6).flatMap((cat) => cat.items);
-
-  const formatLogoItem = (item: { name: string; icon: string }): LogoItem => ({
-    node: (
-      <div className="flex items-center gap-3 px-6 py-3 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] hover:text-[var(--accent)] hover:border-[var(--accent)] hover:bg-[var(--accent-subtle)] transition-all cursor-default hover:shadow-md">
-        {item.icon === "lucide:plug" ? (
-          <Plug className="w-6 h-6 text-[var(--accent)]" />
-        ) : (
-          <Icon icon={item.icon} className="w-6 h-6" />
-        )}
-        <span className="text-sm font-medium">{item.name}</span>
-      </div>
-    ),
-    title: item.name,
-  });
-
-  const logos1 = group1.map(formatLogoItem);
-  const logos2 = group2.map(formatLogoItem);
-
   return (
-    <section id="skills" className="py-24 lg:py-32 overflow-hidden">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-8 mb-12 flex flex-col items-center text-center">
-        <motion.p
-          className="text-sm font-semibold tracking-widest text-[var(--accent)] uppercase mb-3"
-          {...fadeUp}
-          transition={{ duration: 0.4 }}
-        >
-          Skills
-        </motion.p>
+    <SectionContainer
+      id="skills"
+      spacing="default"
+      ariaLabelledBy="toolkit-heading"
+      className="overflow-x-clip"
+    >
+      {/* Header Row */}
+      <motion.div
+        variants={fadeUpItem}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="mb-10 flex flex-col items-start justify-between gap-3 md:mb-12 md:flex-row md:items-end"
+      >
+        <div className="flex flex-col gap-2">
+          <span className="type-ui-mono-meta text-ink-secondary">
+            04 // MY TOOLKIT · CATALOG INDEX
+          </span>
+          <h2 id="toolkit-heading" className="type-section-h1 text-ink-primary">
+            MY TOOLKIT
+          </h2>
+        </div>
 
-        <motion.h2
-          className="font-heading text-3xl lg:text-4xl font-bold text-[var(--text-primary)] leading-tight max-w-md"
-          {...fadeUp}
-          transition={{ duration: 0.5, delay: 0.05 }}
-        >
-          My <span className="text-[var(--accent)]">tech stack</span>
-        </motion.h2>
-      </div>
+        <p className="type-note-caption text-ink-secondary md:text-right">
+          clean, battle-tested tools I reach for every day.
+        </p>
+      </motion.div>
 
-      <div className="flex flex-col gap-10">
-        <LogoLoop
-          logos={logos1}
-          speed={40}
-          direction="left"
-          gap={24}
-          logoHeight={60}
-          fadeOut
-          fadeOutColor="var(--background)"
-          pauseOnHover
-        />
-        <LogoLoop
-          logos={logos2}
-          speed={40}
-          direction="right"
-          gap={24}
-          logoHeight={60}
-          fadeOut
-          fadeOutColor="var(--background)"
-          pauseOnHover
-        />
-      </div>
-    </section>
+      {/* 2x2 Desktop / 1-Col Mobile Editorial Index Card Grid */}
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="grid grid-cols-1 gap-6 md:grid-cols-2"
+      >
+        {toolkitCategories.map((category) => {
+          const Icon = CATEGORY_ICON_MAP[category.id] ?? Wrench;
+          const countLabel = `${category.index} / ${String(category.items.length).padStart(2, "0")}`;
+
+          return (
+            <motion.article
+              key={category.id}
+              variants={fadeUpItem}
+              whileHover={paperHover}
+              className="flex h-full flex-col overflow-hidden rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card will-change-transform"
+            >
+              {/* Pastel Catalog Tab Header */}
+              <div
+                className={cn(
+                  "flex items-center justify-between gap-3 border-b-[1.5px] border-border-crisp px-5 py-3",
+                  HEADER_COLOR_CLASS[category.headerColor]
+                )}
+              >
+                <div className="flex items-center gap-2">
+                  <Icon
+                    size={16}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className="shrink-0 text-ink-primary"
+                  />
+                  <h3 className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary">
+                    {category.title}
+                  </h3>
+                </div>
+
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.06em] tabular-nums text-ink-primary">
+                  {countLabel}
+                </span>
+              </div>
+
+              {/* Scannable Stack Chips */}
+              <ul className="flex flex-wrap gap-2 p-5">
+                {category.items.map((item) => (
+                  <li
+                    key={item}
+                    className="inline-flex min-h-[34px] items-center rounded-[4px] border border-ink-secondary bg-bg-paper px-3 py-1.5 font-mono text-[13px] font-medium leading-none text-ink-primary"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </motion.article>
+          );
+        })}
+      </motion.div>
+    </SectionContainer>
   );
 }
