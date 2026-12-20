@@ -25,7 +25,7 @@ const CATEGORY_SUMMARY = [
       .length,
   },
   {
-    label: "National Presenter",
+    label: "Honors & HKI",
     count: certificates.filter(
       (c) => c.category === "Honors, Presenter & IP/HKI"
     ).length,
