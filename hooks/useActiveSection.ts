@@ -1,43 +1,59 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import {
+  getRouteSectionOverride,
+  LANDING_SECTION_IDS,
+  type NavSectionId,
+} from "@/lib/navigation";
 
-export function useActiveSection(sectionIds: string[]) {
-  const [activeSection, setActiveSection] = useState<string>("hero");
+export function useActiveSection(
+  sectionIds: readonly string[] = LANDING_SECTION_IDS
+): NavSectionId {
+  const pathname = usePathname() ?? "/";
+  const [observedSection, setObservedSection] = useState<NavSectionId>("hero");
+  const sectionKey = sectionIds.join(",");
 
   useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: "-20% 0px -40% 0px",
-      threshold: 0.15,
-    };
+    if (pathname !== "/") return;
 
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
+    const ids = sectionKey.split(",").filter(Boolean);
+    if (ids.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntries = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visibleEntries.length > 0) {
+          setObservedSection(visibleEntries[0].target.id as NavSectionId);
         }
-      });
-    };
+      },
+      {
+        root: null,
+        rootMargin: "-20% 0px -45% 0px",
+        threshold: [0.1, 0.25, 0.5],
+      }
+    );
 
-    const observer = new IntersectionObserver(handleIntersection, observerOptions);
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+    ids.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
     });
 
     const handleScroll = () => {
-      if (window.scrollY < 50) {
-        setActiveSection("hero");
+      if (window.scrollY < 60) {
+        setObservedSection("hero");
         return;
       }
 
       const isAtBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100;
-      if (isAtBottom && sectionIds.includes("contact")) {
-        setActiveSection("contact");
-        return;
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 100;
+      if (isAtBottom && ids.includes("contact")) {
+        setObservedSection("contact");
       }
     };
 
@@ -47,7 +63,7 @@ export function useActiveSection(sectionIds: string[]) {
       observer.disconnect();
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [sectionIds]);
+  }, [pathname, sectionKey]);
 
-  return activeSection;
+  return getRouteSectionOverride(pathname) ?? observedSection;
 }
