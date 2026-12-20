@@ -1,24 +1,35 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BrainCircuit, Layout, Server, Wrench } from "lucide-react";
+import {
+  BrainCircuit,
+  Container,
+  Layout,
+  Network,
+  Server,
+  Wrench,
+} from "lucide-react";
 import { SectionContainer } from "@/components/ui/SectionContainer";
-import { toolkitCategories, type ToolkitCategory } from "@/data/toolkit";
+import { toolkitCategories, type ToolkitHeaderTone } from "@/data/toolkit";
 import { fadeUpItem, paperHover, staggerContainer, viewportOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const HEADER_COLOR_CLASS: Record<ToolkitCategory["headerColor"], string> = {
+const HEADER_COLOR_CLASS: Record<ToolkitHeaderTone, string> = {
   blue: "bg-note-blue",
   yellow: "bg-note-yellow",
   mint: "bg-note-mint",
+  cream: "bg-note-cream",
+  chrome: "bg-bg-chrome-bar",
   pink: "bg-note-pink",
 };
 
 const CATEGORY_ICON_MAP: Record<string, typeof Layout> = {
   "frontend-mobile": Layout,
-  "backend-infra": Server,
+  "backend-api": Server,
   "ml-data-science": BrainCircuit,
-  "design-workflow": Wrench,
+  "devops-infra": Container,
+  "networking-ipam": Network,
+  "design-qa-workflow": Wrench,
 };
 
 export function Skills() {
@@ -51,7 +62,7 @@ export function Skills() {
         </p>
       </motion.div>
 
-      {/* 2x2 Desktop / 1-Col Mobile Editorial Index Card Grid */}
+      {/* 2x3 Desktop / 1-Col Mobile Editorial Index Card Grid */}
       <motion.div
         variants={staggerContainer}
         initial="hidden"
@@ -59,9 +70,11 @@ export function Skills() {
         viewport={viewportOnce}
         className="grid grid-cols-1 gap-6 md:grid-cols-2"
       >
-        {toolkitCategories.map((category) => {
+        {toolkitCategories.map((category, idx) => {
           const Icon = CATEGORY_ICON_MAP[category.id] ?? Wrench;
-          const countLabel = `${category.index} / ${String(category.items.length).padStart(2, "0")}`;
+          const cardIndex = String(idx + 1).padStart(2, "0");
+          const itemCount = String(category.items.length).padStart(2, "0");
+          const countLabel = `${cardIndex} / ${itemCount}`;
 
           return (
             <motion.article
@@ -70,26 +83,26 @@ export function Skills() {
               whileHover={paperHover}
               className="flex h-full flex-col overflow-hidden rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card will-change-transform"
             >
-              {/* Pastel Catalog Tab Header */}
+              {/* Pastel / Chrome Catalog Tab Header */}
               <div
                 className={cn(
                   "flex items-center justify-between gap-3 border-b-[1.5px] border-border-crisp px-5 py-3",
                   HEADER_COLOR_CLASS[category.headerColor]
                 )}
               >
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-2">
                   <Icon
                     size={16}
                     strokeWidth={2}
                     aria-hidden="true"
                     className="shrink-0 text-ink-primary"
                   />
-                  <h3 className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary">
+                  <h3 className="truncate font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary">
                     {category.title}
                   </h3>
                 </div>
 
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.06em] tabular-nums text-ink-primary">
+                <span className="shrink-0 font-mono text-xs font-bold uppercase tracking-[0.06em] tabular-nums text-ink-primary">
                   {countLabel}
                 </span>
               </div>
@@ -99,7 +112,7 @@ export function Skills() {
                 {category.items.map((item) => (
                   <li
                     key={item}
-                    className="inline-flex min-h-[34px] items-center rounded-[4px] border border-ink-secondary bg-bg-paper px-3 py-1.5 font-mono text-[13px] font-medium leading-none text-ink-primary"
+                    className="inline-flex min-h-[34px] max-w-full items-center rounded-[4px] border border-ink-secondary bg-bg-paper px-3 py-1.5 font-mono text-[13px] font-medium leading-snug text-ink-primary"
                   >
                     {item}
                   </li>
