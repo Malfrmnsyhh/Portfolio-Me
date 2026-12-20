@@ -3,9 +3,16 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
-import { contactSchema, ContactFormData } from "@/lib/validations/contact";
+import { AnimatePresence, motion } from "framer-motion";
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { contactSchema, type ContactFormData } from "@/lib/validations/contact";
+import { cn } from "@/lib/utils";
+
+interface ContactApiResponse {
+  success?: boolean;
+  message?: string;
+}
 
 export function ContactForm() {
   const [submitState, setSubmitState] = useState<
@@ -20,6 +27,7 @@ export function ContactForm() {
     formState: { errors },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    mode: "onTouched",
     defaultValues: {
       nickname: "",
       fullName: "",
@@ -41,215 +49,304 @@ export function ContactForm() {
         body: JSON.stringify(data),
       });
 
-      const result = await response.json();
+      const result = (await response.json()) as ContactApiResponse;
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Failed to send message");
+        throw new Error(result.message || "Failed to send message.");
       }
 
       setSubmitState("success");
       reset();
-    } catch (error: any) {
+    } catch (error: unknown) {
       setSubmitState("error");
       setErrorMessage(
-        error.message || "Something went wrong. Please try again.",
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
       );
     }
   };
 
+  const inputBaseClass =
+    "w-full min-h-11 rounded-[4px] border-[1.5px] bg-bg-paper px-3.5 py-2.5 font-sans text-base text-ink-primary placeholder:text-ink-secondary/75 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-border-crisp md:text-sm";
+
   return (
-    <div className="w-full max-w-xl mx-auto mt-12 bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 md:p-8 relative overflow-hidden">
-      <AnimatePresence mode="wait">
-        {submitState === "success" ? (
-          <motion.div
-            key="success"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.4 }}
-            className="flex flex-col items-center justify-center text-center py-12"
-          >
-            <div className="w-16 h-16 rounded-full bg-[var(--accent)]/10 flex items-center justify-center mb-6">
-              <CheckCircle2 size={32} className="text-[var(--accent)]" />
-            </div>
-            <h3 className="text-2xl font-bold font-heading text-[var(--text-primary)] mb-2">
-              Message Sent!
-            </h3>
-            <p className="text-[var(--text-secondary)] mb-8 max-w-sm mx-auto">
-              Thanks for reaching out! I&apos;ll get back to you as soon as
-              possible.
-            </p>
-            <button
-              onClick={() => setSubmitState("idle")}
-              className="px-6 py-2.5 rounded-xl border border-[var(--border)] text-sm font-medium hover:border-[var(--accent)] transition-colors"
+    <div className="w-full overflow-hidden rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card text-left">
+      <div className="flex items-center justify-between border-b-[1.5px] border-border-crisp bg-bg-chrome-bar px-4 py-2 sm:px-6">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-ink-primary">
+          DIRECT MESSAGE // POSTCARD DISPATCH
+        </span>
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.05em] text-ink-secondary">
+          REQUIRED *
+        </span>
+      </div>
+
+      <div className="p-5 sm:p-6">
+        <AnimatePresence mode="wait">
+          {submitState === "success" ? (
+            <motion.div
+              key="success"
+              role="status"
+              aria-live="polite"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25 }}
+              className="flex flex-col items-center justify-center py-8 text-center"
             >
-              Send Another Message
-            </button>
-          </motion.div>
-        ) : (
-          <motion.form
-            key="form"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-5 text-left"
-          >
-            {/* Honeypot field (hidden from users) */}
-            <input
-              type="text"
-              {...register("honeypot")}
-              className="hidden"
-              aria-hidden="true"
-              tabIndex={-1}
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="nickname"
-                  className="text-sm font-medium text-[var(--text-secondary)]"
-                >
-                  Name <span className="text-[var(--accent)]">*</span>
-                </label>
-                <input
-                  id="nickname"
-                  type="text"
-                  placeholder="What should I call you?"
-                  {...register("nickname")}
-                  className={`w-full bg-[var(--background)] border ${
-                    errors.nickname
-                      ? "border-red-400"
-                      : "border-[var(--border)]"
-                  } rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all`}
-                />
-                {errors.nickname && (
-                  <p className="text-xs text-red-400 font-medium">
-                    {errors.nickname.message}
-                  </p>
-                )}
+              <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-[4px] border-[1.5px] border-border-crisp bg-note-mint text-ink-primary">
+                <CheckCircle2 size={28} strokeWidth={2} aria-hidden="true" />
               </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="fullName"
-                  className="text-sm font-medium text-[var(--text-secondary)]"
-                >
-                  Full Name <span className="text-[var(--accent)]">*</span>
-                </label>
-                <input
-                  id="fullName"
-                  type="text"
-                  placeholder="Muhammad Akmal Firmansyah"
-                  {...register("fullName")}
-                  className={`w-full bg-[var(--background)] border ${
-                    errors.fullName
-                      ? "border-red-400"
-                      : "border-[var(--border)]"
-                  } rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all`}
-                />
-                {errors.fullName && (
-                  <p className="text-xs text-red-400 font-medium">
-                    {errors.fullName.message}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="email"
-                className="text-sm font-medium text-[var(--text-secondary)]"
+              <h3 className="font-display text-3xl uppercase leading-none text-ink-primary">
+                MESSAGE SENT
+              </h3>
+              <p className="type-body-regular mt-2 max-w-sm text-ink-secondary">
+                Thanks for reaching out. I will review your note and get back to
+                you shortly.
+              </p>
+              <Button
+                variant="outline"
+                size="md"
+                onClick={() => setSubmitState("idle")}
+                className="mt-6"
               >
-                Email Address <span className="text-[var(--accent)]">*</span>
-              </label>
+                SEND ANOTHER MESSAGE
+              </Button>
+            </motion.div>
+          ) : (
+            <motion.form
+              key="form"
+              noValidate
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onSubmit={handleSubmit(onSubmit)}
+              className="flex flex-col gap-4"
+            >
+              {/* Hidden Honeypot Anti-Spam Field */}
               <input
-                id="email"
-                type="email"
-                placeholder="youremail@email.com"
-                {...register("email")}
-                className={`w-full bg-[var(--background)] border ${
-                  errors.email ? "border-red-400" : "border-[var(--border)]"
-                } rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all`}
-              />
-              {errors.email && (
-                <p className="text-xs text-red-400 font-medium">
-                  {errors.email.message}
-                </p>
-              )}
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="subject"
-                className="text-sm font-medium text-[var(--text-secondary)]"
-              >
-                Subject <span className="text-[var(--accent)]">*</span>
-              </label>
-              <input
-                id="subject"
                 type="text"
-                placeholder="Your Message Title"
-                {...register("subject")}
-                className={`w-full bg-[var(--background)] border ${
-                  errors.subject ? "border-red-400" : "border-[var(--border)]"
-                } rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all`}
+                {...register("honeypot")}
+                className="hidden"
+                aria-hidden="true"
+                tabIndex={-1}
+                autoComplete="off"
               />
-              {errors.subject && (
-                <p className="text-xs text-red-400 font-medium">
-                  {errors.subject.message}
-                </p>
-              )}
-            </div>
 
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="message"
-                className="text-sm font-medium text-[var(--text-secondary)]"
-              >
-                Message <span className="text-[var(--accent)]">*</span>
-              </label>
-              <textarea
-                id="message"
-                rows={5}
-                placeholder="Write your message here...."
-                {...register("message")}
-                className={`w-full bg-[var(--background)] border ${
-                  errors.message ? "border-red-400" : "border-[var(--border)]"
-                } rounded-xl px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all resize-y`}
-              />
-              {errors.message && (
-                <p className="text-xs text-red-400 font-medium">
-                  {errors.message.message}
-                </p>
-              )}
-            </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="contact-nickname"
+                    className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary"
+                  >
+                    Name *
+                  </label>
+                  <input
+                    id="contact-nickname"
+                    type="text"
+                    autoComplete="given-name"
+                    placeholder="What should I call you?"
+                    aria-invalid={Boolean(errors.nickname)}
+                    aria-describedby={
+                      errors.nickname ? "contact-nickname-error" : undefined
+                    }
+                    {...register("nickname")}
+                    className={cn(
+                      inputBaseClass,
+                      errors.nickname ? "border-[#B91C1C]" : "border-border-crisp"
+                    )}
+                  />
+                  {errors.nickname && (
+                    <p
+                      id="contact-nickname-error"
+                      role="alert"
+                      className="font-mono text-[11px] font-semibold text-[#B91C1C]"
+                    >
+                      {errors.nickname.message}
+                    </p>
+                  )}
+                </div>
 
-            {submitState === "error" && (
-              <div className="flex items-start gap-2 p-3 rounded-lg bg-red-400/10 border border-red-400/20 text-red-400 text-sm">
-                <AlertCircle size={16} className="mt-0.5 shrink-0" />
-                <p>{errorMessage}</p>
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="contact-fullname"
+                    className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary"
+                  >
+                    Full Name *
+                  </label>
+                  <input
+                    id="contact-fullname"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Your full name"
+                    aria-invalid={Boolean(errors.fullName)}
+                    aria-describedby={
+                      errors.fullName ? "contact-fullname-error" : undefined
+                    }
+                    {...register("fullName")}
+                    className={cn(
+                      inputBaseClass,
+                      errors.fullName ? "border-[#B91C1C]" : "border-border-crisp"
+                    )}
+                  />
+                  {errors.fullName && (
+                    <p
+                      id="contact-fullname-error"
+                      role="alert"
+                      className="font-mono text-[11px] font-semibold text-[#B91C1C]"
+                    >
+                      {errors.fullName.message}
+                    </p>
+                  )}
+                </div>
               </div>
-            )}
 
-            <button
-              type="submit"
-              disabled={submitState === "loading"}
-              className="mt-2 w-full sm:w-auto self-end flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-8 py-3 text-sm font-bold text-white transition-all hover:opacity-90 disabled:opacity-70 disabled:cursor-not-allowed"
-            >
-              {submitState === "loading" ? (
-                <>
-                  <Loader2 size={16} className="animate-spin" />
-                  Sending...
-                </>
-              ) : (
-                "Send Message"
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="contact-email"
+                    className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary"
+                  >
+                    Email Address *
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@company.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={
+                      errors.email ? "contact-email-error" : undefined
+                    }
+                    {...register("email")}
+                    className={cn(
+                      inputBaseClass,
+                      errors.email ? "border-[#B91C1C]" : "border-border-crisp"
+                    )}
+                  />
+                  {errors.email && (
+                    <p
+                      id="contact-email-error"
+                      role="alert"
+                      className="font-mono text-[11px] font-semibold text-[#B91C1C]"
+                    >
+                      {errors.email.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="contact-subject"
+                    className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary"
+                  >
+                    Subject *
+                  </label>
+                  <input
+                    id="contact-subject"
+                    type="text"
+                    placeholder="Internship, project, or collaboration"
+                    aria-invalid={Boolean(errors.subject)}
+                    aria-describedby={
+                      errors.subject ? "contact-subject-error" : undefined
+                    }
+                    {...register("subject")}
+                    className={cn(
+                      inputBaseClass,
+                      errors.subject ? "border-[#B91C1C]" : "border-border-crisp"
+                    )}
+                  />
+                  {errors.subject && (
+                    <p
+                      id="contact-subject-error"
+                      role="alert"
+                      className="font-mono text-[11px] font-semibold text-[#B91C1C]"
+                    >
+                      {errors.subject.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="contact-message"
+                  className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary"
+                >
+                  Message *
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  placeholder="Tell me about the project, role, or problem you want to solve..."
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={
+                    errors.message ? "contact-message-error" : undefined
+                  }
+                  {...register("message")}
+                  className={cn(
+                    inputBaseClass,
+                    "min-h-[120px] resize-y",
+                    errors.message ? "border-[#B91C1C]" : "border-border-crisp"
+                  )}
+                />
+                {errors.message && (
+                  <p
+                    id="contact-message-error"
+                    role="alert"
+                    className="font-mono text-[11px] font-semibold text-[#B91C1C]"
+                  >
+                    {errors.message.message}
+                  </p>
+                )}
+              </div>
+
+              {submitState === "error" && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-[4px] border-[1.5px] border-[#B91C1C] bg-[#FEF2F2] p-3 text-sm font-medium text-[#991B1B]"
+                >
+                  <AlertCircle
+                    size={16}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0"
+                  />
+                  <p>{errorMessage}</p>
+                </div>
               )}
-            </button>
-          </motion.form>
-        )}
-      </AnimatePresence>
+
+              <div className="flex justify-end pt-1">
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="lg"
+                  disabled={submitState === "loading"}
+                  className="w-full sm:w-auto"
+                >
+                  {submitState === "loading" ? (
+                    <>
+                      <Loader2
+                        size={15}
+                        strokeWidth={2}
+                        aria-hidden="true"
+                        className="animate-spin"
+                      />
+                      <span>SENDING...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>DISPATCH MESSAGE</span>
+                      <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </motion.form>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
