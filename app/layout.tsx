@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Anton,
   Caveat,
@@ -34,20 +34,47 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://akmalfirmansyah.vercel.app";
+const SITE_TITLE =
+  "Muhammad Akmal Firmansyah — Full-Stack Developer & ML Engineer";
+const SITE_DESCRIPTION =
+  'Portfolio of Muhammad Akmal Firmansyah, Full-Stack Developer & Machine Learning / Data Science practitioner in Surabaya, Indonesia (UPN "Veteran" Jawa Timur, JTV Jawa Pos Group, PT PAL Indonesia).';
+
+export const viewport: Viewport = {
+  themeColor: "#F8F7F4",
+};
+
 export const metadata: Metadata = {
-  title: "Portfolio Akmal",
-  description:
-    "Personal portfolio of Muhammad Akmal Firmansyah. Computer Science student, Full Stack Web Developer, and Machine Learning Enthusiast building modern web applications.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Akmal Firmansyah",
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Muhammad Akmal Firmansyah",
-    "Full Stack Developer",
-    "Web Developer",
-    "React",
-    "Next.js",
+    "Full-Stack Developer",
     "Machine Learning",
-    "Indonesia",
+    "Data Science",
+    "Next.js",
+    "Laravel",
+    "NestJS",
+    "React Native Expo",
+    "Surabaya",
+    "UPN Veteran Jawa Timur",
+    "PT PAL Indonesia",
+    "JTV Jawa Pos Group",
   ],
   authors: [{ name: "Muhammad Akmal Firmansyah" }],
+  creator: "Muhammad Akmal Firmansyah",
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: [
       { url: "/icon.png", type: "image/png" },
@@ -57,10 +84,26 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "Portfolio Akmal",
-    description:
-      "Computer Science student and Full Stack Web Developer building modern web applications.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: "Akmal Firmansyah Portfolio",
+    locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/photo1.jpeg",
+        width: 1200,
+        height: 1500,
+        alt: "Portrait of Muhammad Akmal Firmansyah",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/photo1.jpeg"],
   },
 };
 
