@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState, type MouseEvent } from "react";
+import { useCallback, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { FileText, Folder, Home, Menu, X } from "lucide-react";
+import { MobileMenuSheet } from "@/components/navigation/MobileMenuSheet";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { buttonTap, tactileSpring } from "@/lib/motion";
 import {
@@ -30,21 +31,36 @@ export function MobileFloatingNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
 
-  const handleNavClick = (
-    event: MouseEvent<HTMLAnchorElement>,
-    sectionId: NavSectionId
-  ) => {
+  const closeMenu = useCallback(() => {
     setIsMenuOpen(false);
-    if (pathname === "/") {
-      const scrolled = scrollToLandingSection(sectionId);
-      if (scrolled) {
-        event.preventDefault();
+  }, []);
+
+  const handleNavClick = useCallback(
+    (event: MouseEvent<HTMLAnchorElement>, sectionId: NavSectionId) => {
+      setIsMenuOpen(false);
+      if (pathname === "/") {
+        const scrolled = scrollToLandingSection(sectionId);
+        if (scrolled) {
+          event.preventDefault();
+        }
       }
-    }
-  };
+    },
+    [pathname]
+  );
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-5 pb-[env(safe-area-inset-bottom)] md:hidden">
+    <>
+      <MobileMenuSheet
+        isOpen={isMenuOpen}
+        onClose={closeMenu}
+        sheetId={MOBILE_MENU_SHEET_ID}
+        activeSection={activeSection}
+        pathname={pathname}
+        triggerRef={menuTriggerRef}
+        onNavigateSection={handleNavClick}
+      />
+
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-5 pb-[env(safe-area-inset-bottom)] md:hidden">
       <div className="pointer-events-auto relative w-full max-w-[350px]">
         {/* Decorative Floating Paper Slips Behind Capsule (DESIGN.md Paper-Stack Signature) */}
         <span
@@ -121,5 +137,6 @@ export function MobileFloatingNav() {
         </nav>
       </div>
     </div>
+    </>
   );
 }
