@@ -1,101 +1,145 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { certificates, certificateCategories } from "@/data/certificates";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
 import { CertificateCard } from "@/components/ui/CertificateCard";
+import { SectionContainer } from "@/components/ui/SectionContainer";
+import {
+  certificateCategories,
+  certificates,
+  type CertificateCategory,
+} from "@/data/certificates";
+import { paperLiftSpring, tactileSpring } from "@/lib/motion";
+import { cn } from "@/lib/utils";
+
+type FilterCategory = "All" | CertificateCategory;
 
 export default function CertificateClient() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState<FilterCategory>("All");
 
   const filteredCertificates = useMemo(() => {
     if (activeCategory === "All") return certificates;
-    return certificates.filter((c) => c.category === activeCategory);
+    return certificates.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<FilterCategory, number> = {
+      All: certificates.length,
+      "Certification & Bootcamp": 0,
+      "Committee & Volunteering": 0,
+      "Seminar & Workshop": 0,
+      "Honors, Presenter & IP/HKI": 0,
+    };
+    certificates.forEach((cert) => {
+      counts[cert.category] += 1;
+    });
+    return counts;
+  }, []);
+
   return (
-    <div className="min-h-screen pt-12 pb-32 md:pb-20 px-6 md:px-8">
-      <div className="mx-auto max-w-[1200px]">
+    <main className="min-h-screen bg-notebook-paper pb-32 md:pb-20">
+      <SectionContainer
+        spacing="compact"
+        ariaLabelledBy="all-certificates-heading"
+      >
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-10 flex flex-col items-start gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors mb-6 group"
+            className="inline-flex min-h-11 items-center gap-2 rounded-[6px] border-[1.5px] border-border-crisp bg-bg-surface-card px-4 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary hover:bg-bg-chrome-bar focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp"
           >
-            <ArrowLeft
-              size={16}
-              className="transition-transform group-hover:-translate-x-1"
-            />
-            Back to Home
+            <ArrowLeft size={14} strokeWidth={2} aria-hidden="true" />
+            <span>BACK TO HOME</span>
           </Link>
-          <h1 className="font-heading text-4xl md:text-5xl font-bold text-[var(--text-primary)] mb-4">
-            My <span className="text-[var(--accent)]">Certificates</span>
-          </h1>
-          <p className="text-lg text-[var(--text-secondary)] max-w-2xl">
-            A collection of certifications, courses, and organizational
-            experiences that reflect my continuous growth spanning technical
-            skills, design, and leadership.
-          </p>
+
+          <div className="flex w-full flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="flex flex-col gap-2">
+              <span className="type-ui-mono-meta text-ink-secondary">
+                ARCHIVE // CREDENTIALS &amp; ACTIVITIES
+              </span>
+              <h1
+                id="all-certificates-heading"
+                className="type-section-h1 text-ink-primary"
+              >
+                CERTIFICATES &amp; CREDENTIALS
+              </h1>
+              <p className="type-body-regular max-w-2xl text-ink-secondary">
+                Verified technical certifications, bootcamps, campus committee
+                roles, seminars, and national conference presentations.
+              </p>
+            </div>
+
+            <span className="inline-flex shrink-0 items-center rounded-[2px] border border-border-crisp bg-note-cream px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.06em] tabular-nums text-ink-primary">
+              {filteredCertificates.length} OF {certificates.length} RECORDS
+            </span>
+          </div>
         </div>
 
-        {/* Category Filter */}
-        <div className="flex flex-wrap items-center gap-2 mb-10 overflow-x-auto pb-2 scrollbar-hide">
-          {certificateCategories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 ${
-                activeCategory === category
-                  ? "bg-[var(--accent)] text-white shadow-md shadow-[var(--accent)]/20"
-                  : "bg-[var(--surface)] text-[var(--text-secondary)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
-        {/* Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        {/* Category Filter Bar */}
+        <div
+          role="group"
+          aria-label="Filter certificates by category"
+          className="mb-10 flex flex-wrap items-center gap-2.5"
         >
+          {certificateCategories.map((category) => {
+            const isActive = activeCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveCategory(category)}
+                className={cn(
+                  "relative inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[6px] border-[1.5px] border-border-crisp px-4 font-mono text-xs font-bold uppercase tracking-[0.05em] text-ink-primary select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp",
+                  !isActive && "bg-bg-surface-card hover:bg-bg-chrome-bar"
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="certificates-active-category"
+                    transition={tactileSpring}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-[4px] bg-folder-yellow"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
+                <span className="relative z-10 rounded-[2px] border border-border-crisp/70 bg-bg-paper/85 px-1.5 py-0.5 text-[10px] tabular-nums text-ink-primary">
+                  {categoryCounts[category]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Editorial Certificates Grid */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filteredCertificates.map((cert, idx) => (
               <motion.div
                 key={cert.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={paperLiftSpring}
+                className="h-full"
               >
                 <CertificateCard certificate={cert} idx={idx} />
               </motion.div>
             ))}
           </AnimatePresence>
+        </div>
 
-          {filteredCertificates.length === 0 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="col-span-full py-20 text-center flex flex-col items-center justify-center"
-            >
-              <div className="w-16 h-16 rounded-full bg-[var(--surface)] flex items-center justify-center mb-4 text-[var(--text-muted)] border border-[var(--border)]">
-                <span className="text-2xl">📋</span>
-              </div>
-              <h3 className="text-lg font-bold text-[var(--text-primary)] mb-2">
-                No certificates found
-              </h3>
-              <p className="text-[var(--text-secondary)]">
-                Try selecting a different category.
-              </p>
-            </motion.div>
-          )}
-        </motion.div>
-      </div>
-    </div>
+        {filteredCertificates.length === 0 && (
+          <div className="mt-8 rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card p-10 text-center">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-secondary">
+              NO CREDENTIALS FOUND IN THIS CATEGORY.
+            </p>
+          </div>
+        )}
+      </SectionContainer>
+    </main>
   );
 }

@@ -1,81 +1,97 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { certificates } from "@/data/certificates";
 import { CertificateCard } from "@/components/ui/CertificateCard";
+import { SectionContainer } from "@/components/ui/SectionContainer";
+import { certificates, featuredCertificates } from "@/data/certificates";
+import { fadeUpItem, staggerContainer, viewportOnce } from "@/lib/motion";
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1 },
+const CATEGORY_SUMMARY = [
+  {
+    label: "Certifications",
+    count: certificates.filter((c) => c.category === "Certification & Bootcamp")
+      .length,
   },
-};
-
-const fadeUp = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-60px" },
-};
+  {
+    label: "Committees",
+    count: certificates.filter((c) => c.category === "Committee & Volunteering")
+      .length,
+  },
+  {
+    label: "Seminar",
+    count: certificates.filter((c) => c.category === "Seminar & Workshop")
+      .length,
+  },
+  {
+    label: "Honors & HKI",
+    count: certificates.filter(
+      (c) => c.category === "Honors, Presenter & IP/HKI"
+    ).length,
+  },
+] as const;
 
 export function Certificates() {
-  const featuredCertificates = certificates.filter((c) => c.featured).slice(0, 3);
+  const highlighted = featuredCertificates.slice(0, 3);
 
   return (
-    <section id="certificates" className="py-24 lg:py-5 relative">
-      {/* Subtle section divider */}
-      <div
-        className="absolute top-0 left-0 right-0 h-px opacity-20"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, var(--accent), transparent)",
-        }}
-      />
-
-      <div className="mx-auto max-w-[1200px] px-6 md:px-8">
-        <motion.p
-          className="text-sm font-semibold tracking-widest text-[var(--accent)] uppercase mb-3"
-          {...fadeUp}
-          transition={{ duration: 0.4 }}
-        >
-          Certificates
-        </motion.p>
-
-        <motion.div
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12"
-          {...fadeUp}
-          transition={{ duration: 0.5, delay: 0.05 }}
-        >
-          <h2 className="font-heading text-3xl lg:text-4xl font-bold text-[var(--text-primary)] leading-tight max-w-sm">
-            Milestones <span className="text-[var(--accent)]">&</span> Achievements
+    <SectionContainer
+      id="certificates"
+      spacing="none"
+      ariaLabelledBy="certificates-heading"
+      className="overflow-x-clip pt-4 pb-[72px] md:pt-6 md:pb-24"
+    >
+      {/* Header Row */}
+      <motion.div
+        variants={fadeUpItem}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-10"
+      >
+        <div className="flex flex-col gap-3">
+          <h2
+            id="certificates-heading"
+            className="type-section-h1 text-ink-primary"
+          >
+            CERTIFICATES &amp; CREDENTIALS
           </h2>
-          <div className="flex items-center gap-4 shrink-0">
-            <Link
-              href="/certificate"
-              className="text-sm font-semibold text-[var(--accent)] hover:text-[var(--text-primary)] transition-colors flex items-center gap-1.5 group"
-            >
-              View All Certificates
-              <ArrowRight
-                size={16}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </Link>
-          </div>
-        </motion.div>
 
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
+          {/* Verified Archive Summary Breakdown */}
+          <div className="flex flex-wrap items-center gap-2">
+            {CATEGORY_SUMMARY.map((item) => (
+              <span
+                key={item.label}
+                className="inline-flex items-center rounded-[2px] border border-border-crisp bg-bg-surface-card px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.05em] tabular-nums text-ink-secondary"
+              >
+                {item.count} {item.label}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <Link
+          href="/certificate"
+          className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-[6px] border-[1.5px] border-border-crisp bg-bg-surface-card px-5 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary hover:bg-folder-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp sm:w-auto"
         >
-          {featuredCertificates.map((cert, idx) => (
-            <CertificateCard key={cert.id} certificate={cert} idx={idx} />
-          ))}
-        </motion.div>
-      </div>
-    </section>
+          <span>VIEW ALL CERTIFICATES ({certificates.length})</span>
+          <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+        </Link>
+      </motion.div>
+
+      {/* 3-Column Editorial Certificates Grid */}
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+      >
+        {highlighted.map((cert, idx) => (
+          <CertificateCard key={cert.id} certificate={cert} idx={idx} />
+        ))}
+      </motion.div>
+    </SectionContainer>
   );
 }
