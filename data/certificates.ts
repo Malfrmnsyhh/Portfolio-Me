@@ -16,8 +16,6 @@ export interface Certificate {
   validUntil?: string;
   credentialId?: string;
   credentialUrl?: string;
-  /** @deprecated Legacy alias removed once CertificateCard migrates to credentialUrl */
-  link?: string;
   image?: string;
   featured: boolean;
   category: CertificateCategory;
@@ -35,8 +33,25 @@ export const certificateCategories: readonly ("All" | CertificateCategory)[] = [
 
 export const certificates: readonly Certificate[] = [
   {
-    id: "cert-uiux",
+    id: "ip-hki-msdc",
     certNumber: "CERT #01",
+    title:
+      "HKI Program Komputer — Sistem Manajemen Operasional Pusat Data (ERP MSDC)",
+    issuer: "Kementerian Hukum RI · Direktorat Jenderal Kekayaan Intelektual (DJKI)",
+    role: 'Pencipta Pertama (First Creator) · Pemegang Hak Cipta: LPPM UPN "Veteran" Jawa Timur',
+    date: "Dec 2026",
+    validUntil: "50 Years Protection",
+    credentialId: "001707792 (EC002026260619)",
+    image: "/certificates/asset/hki-msdc.png",
+    featured: true,
+    category: "Honors, Presenter & IP/HKI",
+    source: "local",
+    sourceNotes:
+      "Surat Pencatatan Ciptaan Program Komputer; diumumkan 24 Nov 2026 di Surabaya, permohonan 8 Des 2026.",
+  },
+  {
+    id: "cert-uiux",
+    certNumber: "CERT #02",
     title: "UI/UX Design Bootcamp (Excellent)",
     issuer: "Special Skill Indonesia",
     role: "Product Design · 28 Hours Intensive",
@@ -51,7 +66,7 @@ export const certificates: readonly Certificate[] = [
   },
   {
     id: "cert-frontend",
-    certNumber: "CERT #02",
+    certNumber: "CERT #03",
     title: "Belajar Membuat Front-End Web untuk Pemula",
     issuer: "Dicoding Indonesia",
     role: "Front-End Web Engineering · 45 Hours",
@@ -66,7 +81,7 @@ export const certificates: readonly Certificate[] = [
   },
   {
     id: "cert-javascript",
-    certNumber: "CERT #03",
+    certNumber: "CERT #04",
     title: "Belajar Dasar Pemrograman JavaScript",
     issuer: "Dicoding Indonesia",
     role: "JavaScript OOP & Asynchronous · 46 Hours",
@@ -75,13 +90,13 @@ export const certificates: readonly Certificate[] = [
     credentialId: "72ZDKLJJLPYW",
     credentialUrl: "https://www.dicoding.com/certificates/72ZDKLJJLPYW",
     image: "/certificates/asset/webprograming.png",
-    featured: true,
+    featured: false,
     category: "Certification & Bootcamp",
     source: "matched",
   },
   {
     id: "cert-basic-web",
-    certNumber: "CERT #04",
+    certNumber: "CERT #05",
     title: "Belajar Dasar Pemrograman Web",
     issuer: "Dicoding Indonesia",
     role: "Semantic HTML, CSS & Responsive Layout",
@@ -96,7 +111,7 @@ export const certificates: readonly Certificate[] = [
   },
   {
     id: "cert-genai",
-    certNumber: "CERT #05",
+    certNumber: "CERT #06",
     title: "Dasar dan Penggunaan Generatif AI",
     issuer: "CODEPOLITAN · AI Opportunity Fund (Google.org & ADB)",
     role: "Generative AI Foundations · 15 JP",
@@ -110,9 +125,9 @@ export const certificates: readonly Certificate[] = [
   },
   {
     id: "honor-senala",
-    certNumber: "CERT #06",
+    certNumber: "CERT #07",
     title:
-      'Pemakalah Nasional — Seminar Nasional Linguistik Indonesia (SENALA) 2024',
+      "Pemakalah Nasional — Seminar Nasional Linguistik Indonesia (SENALA) 2024",
     issuer: 'FISIP — UPN "Veteran" Jawa Timur',
     role: "Pemakalah (Presenter) Tingkat Nasional",
     date: "Oct 2024",
@@ -124,7 +139,7 @@ export const certificates: readonly Certificate[] = [
   },
   {
     id: "comm-bcd",
-    certNumber: "CERT #07",
+    certNumber: "CERT #08",
     title: "Building Character Day (BCD) 2025",
     issuer: 'HIMATIFA — Informatika UPN "Veteran" Jawa Timur',
     role: "Anggota Divisi Perlengkapan (Logistik)",
@@ -136,8 +151,34 @@ export const certificates: readonly Certificate[] = [
     source: "matched",
   },
   {
+    id: "comm-fasilkom-camp",
+    certNumber: "CERT #09",
+    title: "Fasilkom Camp 2025",
+    issuer: 'BEM Fakultas Ilmu Komputer UPN "Veteran" Jawa Timur',
+    role: "Anggota Divisi Sponsorship",
+    date: "Nov 2025",
+    credentialId: "66/UN63.7/BEM/SOSPOL-PM-FC/SRTV/I/2026",
+    image: "/certificates/asset/fasilkom-camp.png",
+    featured: false,
+    category: "Committee & Volunteering",
+    source: "matched",
+  },
+  {
+    id: "comm-lanik",
+    certNumber: "CERT #10",
+    title: "Landasan Nikmat (LANIK) 2025",
+    issuer: 'HIMATIFA — Program Studi Informatika UPN "Veteran" Jawa Timur',
+    role: "Panitia — Divisi Pioner (Kaderisasi)",
+    date: "Nov 2025",
+    credentialId: "170/UN.63.7/IFA/KDR/IV/2026",
+    image: "/certificates/asset/Lanik.png",
+    featured: false,
+    category: "Committee & Volunteering",
+    source: "matched",
+  },
+  {
     id: "comm-pemaba",
-    certNumber: "CERT #08",
+    certNumber: "CERT #11",
     title: "Pekan Mahasiswa Baru (PEMABA) 2025",
     issuer: 'Informatika UPN "Veteran" Jawa Timur',
     role: "Anggota Divisi Komisi Disiplin (Komdis)",
@@ -148,32 +189,8 @@ export const certificates: readonly Certificate[] = [
     source: "local",
   },
   {
-    id: "comm-fasilkom-camp",
-    certNumber: "CERT #09",
-    title: "Fasilkom Camp 2025",
-    issuer: 'Fakultas Ilmu Komputer UPN "Veteran" Jawa Timur',
-    role: "Anggota Divisi Sponsorship",
-    date: "Nov 2025",
-    featured: false,
-    category: "Committee & Volunteering",
-    source: "cv",
-    sourceNotes: "Verified in CV; certificate scan pending local upload.",
-  },
-  {
-    id: "comm-lanik",
-    certNumber: "CERT #10",
-    title: "Landasan Nikmat (LANIK) 2025",
-    issuer: 'Jurusan Informatika UPN "Veteran" Jawa Timur',
-    role: "Anggota Divisi Pioner (Kaderisasi)",
-    date: "Nov 2025",
-    featured: false,
-    category: "Committee & Volunteering",
-    source: "cv",
-    sourceNotes: "Verified in CV; certificate scan pending local upload.",
-  },
-  {
     id: "comm-kader",
-    certNumber: "CERT #11",
+    certNumber: "CERT #12",
     title: "Pengkaderan Keluarga HIMATIFA 2024/2025",
     issuer: 'HIMATIFA — Informatika UPN "Veteran" Jawa Timur',
     role: "Peserta Pengkaderan Prodi Informatika",
@@ -186,7 +203,7 @@ export const certificates: readonly Certificate[] = [
   },
   {
     id: "sem-kuliah-tamu",
-    certNumber: "CERT #12",
+    certNumber: "CERT #13",
     title:
       "Kuliah Tamu Informatika: Kecerdasan Buatan Berbasis Algoritma Evolusi",
     issuer: 'Program Studi Informatika UPN "Veteran" Jawa Timur',
