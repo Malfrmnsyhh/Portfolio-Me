@@ -1,142 +1,111 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
-import SplitText from "@/components/ui/SplitText";
-
-const stats = [
-  { label: "Projects Built", value: 12, suffix: "+" },
-  { label: "Tech Stacks Learned", value: 6, suffix: "+" },
-  { label: "Years of Learning", value: 3, suffix: "+" },
-];
-
-function CountUp({ target, suffix }: { target: number; suffix: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
-
-  useEffect(() => {
-    if (!inView) return;
-    const duration = 1200;
-    const steps = 40;
-    const increment = target / steps;
-    let current = 0;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(current));
-      }
-    }, duration / steps);
-    return () => clearInterval(timer);
-  }, [inView, target]);
-
-  return (
-    <span ref={ref}>
-      {count}
-      {suffix}
-    </span>
-  );
-}
-
-const fadeUp = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-60px" },
-};
+import { motion } from "framer-motion";
+import { SectionContainer } from "@/components/ui/SectionContainer";
+import { SkillPill } from "@/components/ui/SkillPill";
+import { ABOUT_PROFILE } from "@/data/profile";
+import { fadeUpItem, staggerContainer, viewportOnce } from "@/lib/motion";
 
 export function About() {
   return (
-    <section id="about" className="py-24 lg:py-4">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-8">
-        <div className="max-w-3xl mx-auto flex flex-col items-center text-center gap-10">
-          <div className="flex flex-col items-center gap-4">
-            {/* Section label */}
-            <motion.div
-              className="inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-1.5"
-              {...fadeUp}
-              transition={{ duration: 0.4 }}
+    <SectionContainer
+      id="about"
+      spacing="default"
+      ariaLabelledBy="about-heading"
+      className="overflow-x-clip"
+    >
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
+      >
+        {/* Left Column (4 Cols Desktop): Section Heading & Quick-Profile Index Card */}
+        <motion.div
+          variants={fadeUpItem}
+          className="flex flex-col gap-5 lg:col-span-4"
+        >
+          <div className="flex flex-col gap-2">
+            <span className="type-ui-mono-meta text-ink-secondary">
+              {ABOUT_PROFILE.sectionMeta}
+            </span>
+            <h2
+              id="about-heading"
+              className="type-section-h1 text-ink-primary"
             >
-              <span className="text-sm font-semibold tracking-widest text-[var(--accent)] uppercase">
-                About Me
-              </span>
-            </motion.div>
-
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold leading-tight flex flex-wrap justify-center gap-x-2 gap-y-1">
-              <SplitText
-                text="Turning ideas into"
-                className="text-[var(--text-primary)]"
-                delay={25}
-                duration={1}
-                from={{ opacity: 0, y: 40 }}
-                to={{ opacity: 1, y: 0 }}
-              />
-              <SplitText
-                text="meaningful experiences"
-                className="text-[var(--accent)]"
-                delay={25}
-                duration={1}
-                from={{ opacity: 0, y: 40 }}
-                to={{ opacity: 1, y: 0 }}
-              />
+              {ABOUT_PROFILE.heading}
             </h2>
+            <p className="type-note-caption text-ink-secondary">
+              {ABOUT_PROFILE.marginNote}
+            </p>
           </div>
 
-          <motion.div
-            className="flex flex-col gap-6 text-base md:text-lg text-[var(--text-secondary)] leading-relaxed text-left"
-            {...fadeUp}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <p>
-              I&apos;m a Computer Science student who learns best by building
-              most of what I know in web development came from shipping real
-              projects rather than just following a curriculum. I work across
-              the full stack, from{" "}
-              <strong className="text-[var(--text-primary)] font-semibold">
-                React/Next.js
-              </strong>{" "}
-              interfaces to{" "}
-              <strong className="text-[var(--text-primary)] font-semibold">
-                Laravel
-              </strong>{" "}
-              and PHP-based backends, and I've also explored machine learning by
-              building a backpropagation neural network with scikit-learn to
-              predict rice price fluctuations in East Java.
-            </p>
-            <p>
-              What pulled me into software in the first place was practical, not
-              theoretical: helping digitalize my family's traditional herbal
-              medicine (jamu) business. That experience still shapes how I build
-              and I care less about using the &quot;trendiest&quot; tech, and
-              more about whether the software actually solves someone's real
-              problem.
-            </p>
-          </motion.div>
+          {/* Quick-Profile Index Card */}
+          <div className="overflow-hidden rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card">
+            <div className="flex items-center justify-between border-b-[1.5px] border-border-crisp bg-bg-chrome-bar px-4 py-2">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary">
+                {ABOUT_PROFILE.quickProfileHeader.title}
+              </span>
+              <span className="font-mono text-xs font-medium uppercase tracking-[0.06em] tabular-nums text-ink-secondary">
+                {ABOUT_PROFILE.quickProfileHeader.code}
+              </span>
+            </div>
 
-          {/* Stats */}
-          <motion.div
-            className="grid grid-cols-3 gap-4 md:gap-8 w-full pt-8 border-t border-[var(--border)]/50"
-            {...fadeUp}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            <dl className="divide-y divide-border-subtle">
+              {ABOUT_PROFILE.quickProfileRows.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-baseline justify-between gap-3 px-4 py-2.5"
+                >
+                  <dt className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-secondary">
+                    {row.label}
+                  </dt>
+                  <dd className="text-right font-sans text-sm font-semibold text-ink-primary">
+                    {row.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </motion.div>
+
+        {/* Right Column (8 Cols Desktop): Editorial Story Card & 4 Solid Skill Pills */}
+        <motion.div
+          variants={fadeUpItem}
+          className="flex flex-col gap-5 lg:col-span-8"
+        >
+          <div className="rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card p-6 md:p-8">
+            <span className="inline-flex items-center rounded-[2px] border border-border-crisp bg-note-cream px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary">
+              {ABOUT_PROFILE.storyTabLabel}
+            </span>
+
+            <p className="type-note-large mt-5 text-ink-primary">
+              {ABOUT_PROFILE.handwrittenNarrative}
+            </p>
+
+            <p className="type-body-regular mt-4 text-ink-secondary">
+              {ABOUT_PROFILE.supportingParagraph}
+            </p>
+          </div>
+
+          {/* 4 Solid Discipline Skill Pills (2x2 Grid on Mobile, Inline Row on sm+) */}
+          <div
+            aria-label="Core engineering disciplines"
+            className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap"
           >
-            {stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="flex flex-col items-center justify-center p-4"
+            {ABOUT_PROFILE.skillPills.map((pill) => (
+              <SkillPill
+                key={pill.label}
+                color={pill.color}
+                className="justify-center sm:justify-start"
               >
-                <p className="font-heading text-3xl md:text-4xl font-extrabold text-[var(--accent)]">
-                  <CountUp target={stat.value} suffix={stat.suffix} />
-                </p>
-                <p className="text-sm md:text-base text-[var(--text-muted)] mt-2 font-medium">
-                  {stat.label}
-                </p>
-              </div>
+                {pill.label}
+              </SkillPill>
             ))}
-          </motion.div>
-        </div>
-      </div>
-    </section>
+          </div>
+        </motion.div>
+      </motion.div>
+    </SectionContainer>
   );
 }
