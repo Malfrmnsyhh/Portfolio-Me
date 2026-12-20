@@ -72,7 +72,7 @@ export const HERO_PROFILE = {
     sectionId: "contact" as NavSectionId,
   },
   portrait: {
-    src: "/photo.jpeg",
+    src: "/photo1.jpeg",
     alt: "Portrait of Muhammad Akmal Firmansyah",
     caption: "Muhammad Akmal — Surabaya, ID",
     sticker: "@malfrmnsyhh",
