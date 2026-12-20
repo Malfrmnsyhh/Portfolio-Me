@@ -8,7 +8,7 @@ import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col" style={{ background: "var(--background)" }}>
+    <div className="flex min-h-screen flex-col bg-notebook-paper">
       <main className="flex-1">
         <Hero />
         <About />
