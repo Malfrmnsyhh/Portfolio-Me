@@ -21,6 +21,7 @@ export interface PolaroidFrameProps {
   placeholderSub?: string;
   sizes?: string;
   priority?: boolean;
+  imageClassName?: string;
   className?: string;
 }
 
@@ -50,6 +51,7 @@ export function PolaroidFrame({
   placeholderSub = "DROP LATEST PHOTO",
   sizes = "(max-width: 768px) 260px, 360px",
   priority = false,
+  imageClassName = "object-cover object-top",
   className,
 }: PolaroidFrameProps) {
   const tiltProps = noteTilt(tilt);
@@ -88,8 +90,9 @@ export function PolaroidFrame({
             alt={alt}
             fill
             priority={priority}
+            fetchPriority={priority ? "high" : undefined}
             sizes={sizes}
-            className="object-cover"
+            className={imageClassName}
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 border border-dashed border-ink-secondary/40 p-4 text-center">

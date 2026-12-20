@@ -1,92 +1,89 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Code2, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { projects } from "@/data/projects";
-import { ProjectCard } from "@/components/ui/ProjectCard";
-import { Icon } from "@iconify/react";
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const fadeUp = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-60px" },
-};
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { FeaturedFolderCard } from "@/components/sections/projects/FeaturedFolderCard";
+import { SecondaryProjectCard } from "@/components/sections/projects/SecondaryProjectCard";
+import { SectionContainer } from "@/components/ui/SectionContainer";
+import {
+  featuredFolderProjects,
+  secondaryLandingProjects,
+} from "@/data/projects";
+import { fadeUpItem, staggerContainer, viewportOnce } from "@/lib/motion";
 
 export function Projects() {
-  const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
-
   return (
-    <section id="projects" className="py-24 lg:py-5 relative">
-      {/* Subtle section divider */}
-      <div
-        className="absolute top-0 left-0 right-0 h-px opacity-20"
-        style={{
-          background:
-            "linear-gradient(90deg, transparent, var(--accent), transparent)",
-        }}
-      />
-
-      <div className="mx-auto max-w-[1200px] px-6 md:px-8">
-        <motion.p
-          className="text-sm font-semibold tracking-widest text-[var(--accent)] uppercase mb-3"
-          {...fadeUp}
-          transition={{ duration: 0.4 }}
-        >
-          Projects
-        </motion.p>
-
-        <motion.div
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12"
-          {...fadeUp}
-          transition={{ duration: 0.5, delay: 0.05 }}
-        >
-          <h2 className="font-heading text-3xl lg:text-4xl font-bold text-[var(--text-primary)] leading-tight max-w-sm">
-            Things I&apos;ve <span className="text-[var(--accent)]">built</span>
+    <SectionContainer
+      id="projects"
+      spacing="default"
+      ariaLabelledBy="featured-works-heading"
+      className="overflow-x-clip"
+    >
+      {/* Featured Works Header Row */}
+      <motion.div
+        variants={fadeUpItem}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end md:mb-12"
+      >
+        <div className="flex flex-col gap-2">
+          <span className="type-ui-mono-meta text-ink-secondary">
+            02 // SELECTED SYSTEMS &amp; CASE STUDIES
+          </span>
+          <h2
+            id="featured-works-heading"
+            className="type-section-h1 text-ink-primary"
+          >
+            FEATURED WORKS
           </h2>
-          <div className="flex items-center gap-4 shrink-0">
-            <a
-              href="https://github.com/Malfrmnsyhh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors flex items-center gap-1.5"
-            >
-              <Icon icon="mdi:github" width="16" height="16" />
-              See all on GitHub
-            </a>
-            <div className="w-px h-4 bg-[var(--border)] hidden sm:block" />
-            <Link
-              href="/projects"
-              className="text-sm font-semibold text-[var(--accent)] hover:text-[var(--text-primary)] transition-colors flex items-center gap-1.5 group"
-            >
-              View All Projects
-              <ArrowRight
-                size={16}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </Link>
-          </div>
-        </motion.div>
+        </div>
+
+        <Link
+          href="/projects"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-[6px] border-[1.5px] border-border-crisp bg-bg-surface-card px-4 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary hover:bg-folder-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp"
+        >
+          <span>VIEW ALL PROJECTS</span>
+          <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+        </Link>
+      </motion.div>
+
+      {/* Tier 1: Stacked Archive Folder Cards (0deg Upright, -14px / -20px Overlap) */}
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportOnce}
+        className="flex flex-col"
+      >
+        {featuredFolderProjects.map((project, index) => (
+          <FeaturedFolderCard
+            key={project.slug}
+            project={project}
+            index={index}
+          />
+        ))}
+      </motion.div>
+
+      {/* Tier 2: Secondary 3-Column Editorial Project Grid */}
+      <div className="mt-12 md:mt-16">
+        <p className="type-ui-mono-meta mb-5 text-ink-secondary">
+          MORE SELECTED PROJECTS · APPLIED ML, CIVIC FINTECH &amp; OPS
+        </p>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          variants={containerVariants}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
+          viewport={viewportOnce}
+          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
         >
-          {featuredProjects.map((project, idx) => (
-            <ProjectCard key={project.slug} project={project} idx={idx} />
+          {secondaryLandingProjects.map((project) => (
+            <SecondaryProjectCard key={project.slug} project={project} />
           ))}
         </motion.div>
       </div>
-    </section>
+    </SectionContainer>
   );
 }
