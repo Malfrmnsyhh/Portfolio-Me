@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { HeroPolaroid } from "@/components/sections/hero/HeroPolaroid";
 import { Button } from "@/components/ui/Button";
+import { HandDrawnAccent } from "@/components/ui/HandDrawnAccent";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { StickyNote } from "@/components/ui/StickyNote";
 import { HERO_PROFILE } from "@/data/profile";
@@ -78,6 +79,7 @@ export function Hero() {
                       color={tag.color}
                       variant="tag"
                       tilt={tag.tilt}
+                      draggable
                       className="whitespace-nowrap text-[11px] sm:text-xs"
                     >
                       {tag.label}
@@ -91,7 +93,10 @@ export function Hero() {
           {/* Lead Statement & Personal Handwritten Note */}
           <motion.div variants={fadeUpItem} className="flex flex-col gap-2.5">
             <p className="type-lead-statement max-w-xl text-ink-primary">
-              {HERO_PROFILE.leadStatement}
+              I build full-stack web systems and practical ML models that{" "}
+              <HandDrawnAccent variant="underline">
+                stay out of your way.
+              </HandDrawnAccent>
             </p>
             <p className="type-note-caption max-w-lg text-ink-secondary">
               {HERO_PROFILE.handwrittenSubtitle}
