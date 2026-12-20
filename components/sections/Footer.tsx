@@ -1,115 +1,98 @@
-import { Mail, Download } from "lucide-react";
-import { Icon } from "@iconify/react";
+import Link from "next/link";
 
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Certificates", href: "#certificates" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
-];
+const FOOTER_LINKS = [
+  { label: "HOME", href: "/#hero" },
+  { label: "ABOUT", href: "/#about" },
+  { label: "PROJECTS", href: "/#projects" },
+  { label: "CERTIFICATES", href: "/#certificates" },
+  { label: "SKILLS", href: "/#skills" },
+  { label: "CONTACT", href: "/#contact" },
+] as const;
 
-const socials = [
+const FOOTER_SOCIALS = [
   {
     id: "footer-github",
-    label: "GitHub",
-    icon: (props: { size?: number; className?: string }) => (
-      <Icon
-        icon="simple-icons:github"
-        width={props.size}
-        height={props.size}
-        className={props.className}
-      />
-    ),
+    shortLabel: "GH",
+    ariaLabel: "GitHub profile",
     href: "https://github.com/Malfrmnsyhh",
+    external: true,
+    download: false,
   },
   {
     id: "footer-linkedin",
-    label: "LinkedIn",
-    icon: (props: { size?: number; className?: string }) => (
-      <Icon
-        icon="simple-icons:linkedin"
-        width={props.size}
-        height={props.size}
-        className={props.className}
-      />
-    ),
+    shortLabel: "IN",
+    ariaLabel: "LinkedIn profile",
     href: "https://www.linkedin.com/in/akmal-firmansyah-912b34329",
-  },
-  {
-    id: "footer-email",
-    label: "Email",
-    icon: Mail,
-    href: "mailto:akmalhard21@gmail.com",
+    external: true,
+    download: false,
   },
   {
     id: "footer-instagram",
-    label: "Instagram",
-    icon: (props: { size?: number; className?: string }) => (
-      <Icon
-        icon="simple-icons:instagram"
-        width={props.size}
-        height={props.size}
-        className={props.className}
-      />
-    ),
+    shortLabel: "IG",
+    ariaLabel: "Instagram profile",
     href: "https://instagram.com/malfrmnsyy",
+    external: true,
+    download: false,
+  },
+  {
+    id: "footer-email",
+    shortLabel: "MAIL",
+    ariaLabel: "Send email",
+    href: "mailto:akmalhard21@gmail.com",
+    external: false,
+    download: false,
   },
   {
     id: "footer-cv",
-    label: "Download CV",
-    icon: Download,
+    shortLabel: "CV",
+    ariaLabel: "Download CV (PDF)",
     href: "/certificates/cv/cv-Muhammad-Akmal-F.pdf",
+    external: false,
     download: true,
   },
-];
+] as const;
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--border)] pt-10 pb-28 md:pb-10">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          {/* Left: Logo + copyright */}
-          <div className="flex flex-col sm:flex-row items-center gap-4">
-            <p className="text-xs text-[var(--text-muted)]">
-              © {new Date().getFullYear()} Muhammad Akmal Firmansyah | All
-              rights reserved.
-            </p>
-          </div>
+    <footer className="w-full border-t-[1.5px] border-border-crisp bg-bg-chrome-bar pt-8 pb-28 md:pb-8">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between gap-6 px-5 md:px-10 lg:flex-row lg:px-16 xl:px-[120px]">
+        {/* Left: Editorial Colophon Copyright */}
+        <p className="text-center font-mono text-xs font-medium tabular-nums text-ink-secondary lg:text-left">
+          © 2026 Muhammad Akmal Firmansyah · Surabaya, ID
+        </p>
 
-          {/* Center: Nav links */}
-          <nav>
-            <ul className="flex items-center gap-1">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors rounded-lg hover:bg-[var(--accent-subtle)]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Right: Social icons */}
-          <div className="flex items-center gap-2">
-            {socials.map((social) => (
-              <a
-                key={social.id}
-                id={social.id}
-                href={social.href}
-                target={social.download ? undefined : "_blank"}
-                rel={social.download ? undefined : "noopener noreferrer"}
-                download={social.download ? true : undefined}
-                aria-label={social.label}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--accent-subtle)] transition-all duration-150"
-              >
-                <social.icon size={14} />
-              </a>
+        {/* Center: Quick Navigation Links */}
+        <nav aria-label="Footer quick links">
+          <ul className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1">
+            {FOOTER_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="inline-flex min-h-11 items-center rounded-[4px] px-2.5 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary hover:bg-bg-paper hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp"
+                >
+                  {link.label}
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
+        </nav>
+
+        {/* Right: Crisp Social & CV Buttons (>= 44x44px) */}
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {FOOTER_SOCIALS.map((social) => (
+            <a
+              key={social.id}
+              id={social.id}
+              href={social.href}
+              target={social.external ? "_blank" : undefined}
+              rel={social.external ? "noopener noreferrer" : undefined}
+              download={social.download ? true : undefined}
+              aria-label={social.ariaLabel}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[6px] border-[1.5px] border-border-crisp bg-bg-surface-card px-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.05em] text-ink-primary hover:bg-folder-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp"
+            >
+              {social.shortLabel}
+            </a>
+          ))}
         </div>
       </div>
     </footer>
