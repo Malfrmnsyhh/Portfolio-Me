@@ -21,29 +21,11 @@ export function useActiveSection(
     const ids = sectionKey.split(",").filter(Boolean);
     if (ids.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntries = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    let rafId: number | null = null;
 
-        if (visibleEntries.length > 0) {
-          setObservedSection(visibleEntries[0].target.id as NavSectionId);
-        }
-      },
-      {
-        root: null,
-        rootMargin: "-20% 0px -45% 0px",
-        threshold: [0.1, 0.25, 0.5],
-      }
-    );
+    const computeActiveSection = () => {
+      rafId = null;
 
-    ids.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-
-    const handleScroll = () => {
       if (window.scrollY < 60) {
         setObservedSection("hero");
         return;
@@ -51,17 +33,51 @@ export function useActiveSection(
 
       const isAtBottom =
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 100;
+        document.documentElement.scrollHeight - 80;
       if (isAtBottom && ids.includes("contact")) {
         setObservedSection("contact");
+        return;
       }
+
+      // Focal reading line (~35% down viewport, capped at 240px) works reliably
+      // regardless of section height (including tall mobile sections like #projects).
+      const focalY = Math.min(window.innerHeight * 0.35, 240);
+      let current: NavSectionId = ids[0] as NavSectionId;
+
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        if (!element) continue;
+
+        const rect = element.getBoundingClientRect();
+        if (rect.top <= focalY) {
+          current = id as NavSectionId;
+        } else {
+          break;
+        }
+      }
+
+      setObservedSection(current);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    const scheduleCompute = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(computeActiveSection);
+    };
+
+    // Initial sync after mount/layout
+    scheduleCompute();
+
+    window.addEventListener("scroll", scheduleCompute, { passive: true });
+    window.addEventListener("resize", scheduleCompute, { passive: true });
+    window.addEventListener("hashchange", scheduleCompute);
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("scroll", scheduleCompute);
+      window.removeEventListener("resize", scheduleCompute);
+      window.removeEventListener("hashchange", scheduleCompute);
     };
   }, [pathname, sectionKey]);
 
