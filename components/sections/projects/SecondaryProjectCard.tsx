@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
-import { fadeUpItem, paperHover } from "@/lib/motion";
+import { fadeUpItem, retroPressSpring } from "@/lib/motion";
 
 export interface SecondaryProjectCardProps {
   project: Project;
@@ -75,10 +75,17 @@ function EditorialSchematicPreview({ project }: { project: Project }) {
 export function SecondaryProjectCard({ project }: SecondaryProjectCardProps) {
   const stackLine = project.techStack.slice(0, 4).join(" · ");
 
+  const isSipandu = project.previewVariant === "sipandu-ledger";
+
   return (
     <motion.article
       variants={fadeUpItem}
-      whileHover={paperHover}
+      whileHover={{
+        y: -4,
+        rotate: isSipandu ? -0.5 : 0,
+        boxShadow: "4px 4px 0px #141414",
+        transition: retroPressSpring,
+      }}
       className="flex h-full flex-col overflow-hidden rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card will-change-transform"
     >
       {/* 16:10 Editorial Preview / Thumbnail */}
@@ -120,7 +127,7 @@ export function SecondaryProjectCard({ project }: SecondaryProjectCardProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[6px] border-[1.5px] border-border-crisp bg-bg-surface-card px-3.5 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary hover:bg-bg-chrome-bar focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[6px] border-[1.5px] border-border-crisp bg-bg-surface-card px-3.5 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary transition-transform duration-150 hover:-translate-y-0.5 hover:bg-bg-chrome-bar focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp"
             >
               <span>GITHUB</span>
               <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
@@ -132,7 +139,7 @@ export function SecondaryProjectCard({ project }: SecondaryProjectCardProps) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[6px] border-[1.5px] border-border-crisp bg-folder-yellow px-3.5 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary hover:bg-[#E5B625] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-[6px] border-[1.5px] border-border-crisp bg-folder-yellow px-3.5 font-mono text-xs font-bold uppercase tracking-[0.06em] text-ink-primary transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#E5B625] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-crisp"
             >
               <span>LIVE DEMO</span>
               <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />

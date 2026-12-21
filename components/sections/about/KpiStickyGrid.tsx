@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { CountUpNumber } from "@/components/ui/CountUpNumber";
 import { StickyNote } from "@/components/ui/StickyNote";
 import { ABOUT_PROFILE } from "@/data/profile";
 import { fadeUpItem, staggerContainer, viewportOnce } from "@/lib/motion";
@@ -25,7 +26,7 @@ export function KpiStickyGrid() {
             className="h-full min-h-[124px] p-4 sm:min-h-[140px] sm:p-5"
           >
             <p className="font-display text-4xl leading-none tracking-[-0.02em] tabular-nums text-ink-primary sm:text-[44px] md:text-5xl">
-              {metric.value}
+              <CountUpNumber value={metric.value} />
             </p>
             <p className="font-sans text-[13px] font-medium leading-snug text-ink-primary sm:text-sm">
               {metric.caption}
