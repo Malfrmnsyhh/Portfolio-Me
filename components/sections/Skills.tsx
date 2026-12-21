@@ -12,12 +12,8 @@ import {
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { toolkitCategories, type ToolkitHeaderTone } from "@/data/toolkit";
 import {
-  chipFadeItem,
-  chipPopHover,
-  chipStaggerContainer,
   fadeUpItem,
   paperHover,
-  retroPressTap,
   staggerContainer,
   viewportOnce,
 } from "@/lib/motion";
@@ -116,26 +112,17 @@ export function Skills() {
                 </span>
               </div>
 
-              {/* Scannable Tactile Stack Chips */}
-              <motion.ul
-                variants={chipStaggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewportOnce}
-                className="flex flex-wrap gap-2 p-5"
-              >
+              {/* Scannable Stack Chips (Instant readability, crisp border/highlight hover) */}
+              <ul className="flex flex-wrap gap-2 p-5">
                 {category.items.map((item) => (
-                  <motion.li
+                  <li
                     key={item}
-                    variants={chipFadeItem}
-                    whileHover={chipPopHover}
-                    whileTap={retroPressTap}
-                    className="inline-flex min-h-[34px] max-w-full cursor-default items-center rounded-[4px] border border-ink-secondary bg-bg-paper px-3 py-1.5 font-mono text-[13px] font-medium leading-snug text-ink-primary select-none will-change-transform hover:bg-note-yellow/45"
+                    className="inline-flex min-h-[34px] max-w-full cursor-default items-center rounded-[4px] border border-ink-secondary bg-bg-paper px-3 py-1.5 font-mono text-[13px] font-medium leading-snug text-ink-primary transition-colors duration-150 hover:border-border-crisp hover:bg-note-yellow/45"
                   >
                     {item}
-                  </motion.li>
+                  </li>
                 ))}
-              </motion.ul>
+              </ul>
             </motion.article>
           );
         })}

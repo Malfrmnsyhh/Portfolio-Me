@@ -71,20 +71,8 @@ export const buttonTap: TargetAndTransition = {
   transition: retroPressSpring,
 };
 
-export const retroPressTap: TargetAndTransition = {
-  y: 1,
-  scale: 0.96,
-  transition: retroPressSpring,
-};
-
 export const folderPeekHover: TargetAndTransition = {
   y: -6,
-  transition: retroPressSpring,
-};
-
-export const chipPopHover: TargetAndTransition = {
-  y: -2,
-  scale: 1.03,
   transition: retroPressSpring,
 };
 
@@ -138,17 +126,6 @@ export const staggerContainer: Variants = {
   },
 };
 
-export const chipStaggerContainer: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.03,
-      delayChildren: 0.04,
-    },
-  },
-};
-
 export const fadeUpItem: Variants = {
   hidden: {
     opacity: 0,
@@ -161,20 +138,6 @@ export const fadeUpItem: Variants = {
       duration: 0.42,
       ease: [0.22, 1, 0.36, 1],
     },
-  },
-};
-
-export const chipFadeItem: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 8,
-    scale: 0.96,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: retroPressSpring,
   },
 };
 
