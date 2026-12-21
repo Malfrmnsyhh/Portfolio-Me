@@ -1,20 +1,26 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import {
-  closestCenter,
+  closestCorners,
+  defaultDropAnimationSideEffects,
   DndContext,
   DragOverlay,
   KeyboardSensor,
+  MeasuringStrategy,
+  pointerWithin,
   PointerSensor,
   TouchSensor,
   useSensor,
   useSensors,
   type Announcements,
+  type CollisionDetection,
   type DragEndEvent,
+  type DragOverEvent,
   type DragStartEvent,
+  type DropAnimation,
 } from "@dnd-kit/core";
-import { restrictToParentElement } from "@dnd-kit/modifiers";
+import { restrictToWindowEdges } from "@dnd-kit/modifiers";
 import {
   arrayMove,
   rectSortingStrategy,
@@ -36,7 +42,7 @@ import {
   ToolChipOverlay,
 } from "@/components/sections/toolkit/SortableToolChip";
 import type { ToolkitCategory, ToolkitHeaderTone } from "@/data/toolkit";
-import { fadeUpItem, paperHover } from "@/lib/motion";
+import { fadeUpItem } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const HEADER_COLOR_CLASS: Record<ToolkitHeaderTone, string> = {
@@ -57,6 +63,38 @@ const CATEGORY_ICON_MAP: Record<string, typeof Layout> = {
   "design-qa-workflow": Wrench,
 };
 
+const MEASURING_CONFIG = {
+  droppable: {
+    strategy: MeasuringStrategy.Always,
+  },
+} as const;
+
+const SMOOTH_DROP_ANIMATION: DropAnimation = {
+  duration: 210,
+  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+  sideEffects: defaultDropAnimationSideEffects({
+    styles: {
+      active: {
+        opacity: "0.35",
+      },
+    },
+  }),
+};
+
+/**
+ * Cursor-first collision detection for variable-width 2D wrapped chips:
+ * 1. `pointerWithin` hits the exact chip under the pointer immediately.
+ * 2. When the pointer is over a gap or trailing empty area of a row, falls back
+ *    to `closestCorners` (edge-aware, avoiding center-bias toward upper rows).
+ */
+const pointerFirstCollision: CollisionDetection = (args) => {
+  const pointerHits = pointerWithin(args);
+  if (pointerHits.length > 0) {
+    return pointerHits;
+  }
+  return closestCorners(args);
+};
+
 export interface ToolkitKanbanCardProps {
   category: ToolkitCategory;
   cardIndex: number;
@@ -69,6 +107,7 @@ export function ToolkitKanbanCard({
   const prefersReducedMotion = useReducedMotion();
   const [items, setItems] = useState<string[]>(() => [...category.items]);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const lastSwapRef = useRef<{ overId: string; timestamp: number } | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -107,25 +146,70 @@ export function ToolkitKanbanCard({
     [category.title]
   );
 
+  const reorderItems = useCallback((activeKey: string, overKey: string) => {
+    setItems((current) => {
+      const oldIndex = current.indexOf(activeKey);
+      const newIndex = current.indexOf(overKey);
+      if (oldIndex === -1 || newIndex === -1 || oldIndex === newIndex) {
+        return current;
+      }
+      return arrayMove(current, oldIndex, newIndex);
+    });
+  }, []);
+
   const handleDragStart = (event: DragStartEvent) => {
+    lastSwapRef.current = null;
     setActiveId(String(event.active.id));
+  };
+
+  // Live reflow while dragging so the dashed drop slot tracks the cursor accurately
+  // across variable-width wrapped rows, with a short same-target cooldown to prevent
+  // ping-pong oscillation when dragging a narrow chip across a wider chip.
+  const handleDragOver = (event: DragOverEvent) => {
+    const { active, over } = event;
+    if (!over) return;
+
+    const activeKey = String(active.id);
+    const overKey = String(over.id);
+
+    if (activeKey === overKey) {
+      lastSwapRef.current = null;
+      return;
+    }
+
+    const now = performance.now();
+    if (
+      lastSwapRef.current &&
+      lastSwapRef.current.overId === overKey &&
+      now - lastSwapRef.current.timestamp < 220
+    ) {
+      return;
+    }
+
+    lastSwapRef.current = { overId: overKey, timestamp: now };
+    reorderItems(activeKey, overKey);
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
+    if (over && active.id !== over.id) {
+      const overKey = String(over.id);
+      const now = performance.now();
+      const justSwappedSameTarget =
+        lastSwapRef.current &&
+        lastSwapRef.current.overId === overKey &&
+        now - lastSwapRef.current.timestamp < 220;
+
+      if (!justSwappedSameTarget) {
+        reorderItems(String(active.id), overKey);
+      }
+    }
+    lastSwapRef.current = null;
     setActiveId(null);
-
-    if (!over || active.id === over.id) return;
-
-    setItems((current) => {
-      const oldIndex = current.indexOf(String(active.id));
-      const newIndex = current.indexOf(String(over.id));
-      if (oldIndex === -1 || newIndex === -1) return current;
-      return arrayMove(current, oldIndex, newIndex);
-    });
   };
 
   const handleDragCancel = () => {
+    lastSwapRef.current = null;
     setActiveId(null);
   };
 
@@ -141,8 +225,7 @@ export function ToolkitKanbanCard({
   return (
     <motion.article
       variants={fadeUpItem}
-      whileHover={activeId ? undefined : paperHover}
-      className="flex h-full flex-col overflow-hidden rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card will-change-transform"
+      className="flex h-full flex-col overflow-hidden rounded-[2px] border-[1.5px] border-border-crisp bg-bg-surface-card transition-shadow duration-150 hover:shadow-[4px_4px_0px_#141414]"
     >
       {/* Pastel / Chrome Catalog Tab Header */}
       <div
@@ -186,10 +269,11 @@ export function ToolkitKanbanCard({
       <DndContext
         id={`toolkit-dnd-${category.id}`}
         sensors={sensors}
-        collisionDetection={closestCenter}
-        modifiers={[restrictToParentElement]}
+        collisionDetection={pointerFirstCollision}
+        measuring={MEASURING_CONFIG}
         accessibility={{ announcements }}
         onDragStart={handleDragStart}
+        onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
         onDragCancel={handleDragCancel}
       >
@@ -210,14 +294,8 @@ export function ToolkitKanbanCard({
         </SortableContext>
 
         <DragOverlay
-          dropAnimation={
-            prefersReducedMotion
-              ? null
-              : {
-                  duration: 180,
-                  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-                }
-          }
+          modifiers={[restrictToWindowEdges]}
+          dropAnimation={prefersReducedMotion ? null : SMOOTH_DROP_ANIMATION}
         >
           {activeId ? <ToolChipOverlay label={activeId} /> : null}
         </DragOverlay>
