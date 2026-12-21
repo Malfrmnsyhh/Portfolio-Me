@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Radio, Server, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { FolderCard } from "@/components/ui/FolderCard";
@@ -11,6 +11,36 @@ import { cn } from "@/lib/utils";
 export interface FeaturedFolderCardProps {
   project: Project;
   index: number;
+}
+
+function PulsingStatusDot({
+  delay = 0,
+  className,
+}: {
+  delay?: number;
+  className?: string;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <motion.span
+      aria-hidden="true"
+      animate={
+        prefersReducedMotion
+          ? undefined
+          : { opacity: [1, 0.35, 1], scale: [1, 1.25, 1] }
+      }
+      transition={
+        prefersReducedMotion
+          ? undefined
+          : { duration: 2.2, repeat: Infinity, ease: "easeInOut", delay }
+      }
+      className={cn(
+        "inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-chrome-green",
+        className
+      )}
+    />
+  );
 }
 
 function DeviceFramedPreview({ variant }: { variant: FeaturedPreviewVariant }) {
@@ -30,7 +60,8 @@ function DeviceFramedPreview({ variant }: { variant: FeaturedPreviewVariant }) {
           <span className="truncate font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-ink-secondary">
             msdc.ops / rack-42u
           </span>
-          <span className="rounded-[2px] border border-border-crisp bg-note-mint px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-ink-primary">
+          <span className="inline-flex items-center gap-1 rounded-[2px] border border-border-crisp bg-note-mint px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-ink-primary">
+            <PulsingStatusDot className="border border-border-crisp/60" />
             LIVE
           </span>
         </div>
@@ -110,12 +141,12 @@ function DeviceFramedPreview({ variant }: { variant: FeaturedPreviewVariant }) {
               </div>
 
               <div className="mt-2 grid grid-cols-3 gap-1.5">
-                {["CAM-01", "CAM-02", "CAM-03"].map((cam) => (
+                {["CAM-01", "CAM-02", "CAM-03"].map((cam, camIdx) => (
                   <div
                     key={cam}
                     className="flex flex-col justify-between rounded-[2px] border border-border-crisp bg-bg-placeholder px-2 py-2"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-chrome-green" />
+                    <PulsingStatusDot delay={camIdx * 0.45} />
                     <span className="mt-2 font-mono text-[9px] font-bold text-ink-primary">
                       {cam}
                     </span>
@@ -144,7 +175,8 @@ function DeviceFramedPreview({ variant }: { variant: FeaturedPreviewVariant }) {
         <span className="truncate font-mono text-[10px] font-semibold uppercase tracking-[0.05em] text-ink-secondary">
           daydone.app / web + expo
         </span>
-        <span className="rounded-[2px] border border-border-crisp bg-note-yellow px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-ink-primary">
+        <span className="inline-flex items-center gap-1 rounded-[2px] border border-border-crisp bg-note-yellow px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-ink-primary">
+          <PulsingStatusDot className="border border-border-crisp/60" />
           SYNCED
         </span>
       </div>
