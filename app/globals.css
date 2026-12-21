@@ -239,15 +239,74 @@ body {
   border-radius: 2px;
 }
 
-/* Native Modal Dialog Scroll Containment & Backdrop */
+/* Native Modal Dialog Scroll Containment & Smooth Top-Layer Transition */
+dialog.cert-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cert-dialog {
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+dialog.cert-dialog[open] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cert-dialog[open] {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@starting-style {
+  dialog.cert-dialog[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style {
+    dialog.cert-dialog[open] {
+      transform: translateY(10px) scale(0.97);
+    }
+  }
+}
+
 dialog.cert-dialog:modal {
   overscroll-behavior: contain;
 }
 
 dialog.cert-dialog::backdrop {
-  background-color: rgba(20, 20, 20, 0.58);
+  background-color: rgba(20, 20, 20, 0);
   overflow: hidden;
   overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.cert-dialog[open]::backdrop {
+  background-color: rgba(20, 20, 20, 0.58);
+}
+
+@starting-style {
+  dialog.cert-dialog[open]::backdrop {
+    background-color: rgba(20, 20, 20, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.cert-dialog,
+  dialog.cert-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
 }
 
 /* Smooth non-layout interactive color transitions */
