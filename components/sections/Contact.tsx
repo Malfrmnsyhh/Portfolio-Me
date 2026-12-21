@@ -3,9 +3,9 @@
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Mail, X } from "lucide-react";
+import { ContactCodePolaroid } from "@/components/sections/contact/ContactCodePolaroid";
 import { Button } from "@/components/ui/Button";
 import { ContactForm } from "@/components/ui/ContactForm";
-import { PolaroidFrame } from "@/components/ui/PolaroidFrame";
 import { SectionContainer } from "@/components/ui/SectionContainer";
 import { fadeUpItem, paperLiftSpring, viewportOnce } from "@/lib/motion";
 
@@ -153,16 +153,9 @@ export function Contact() {
 
       {/* Scrapbook Contact Stage: Flanking Accent Polaroids + Center Notepad */}
       <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
-        {/* Left Flanking Polaroid (Desktop xl+) */}
+        {/* Left Flanking Code Polaroid — Python (Desktop xl+) */}
         <div className="hidden pt-8 xl:col-span-3 xl:block">
-          <PolaroidFrame
-            aspectRatio="4/3"
-            tapeColor="blue"
-            tilt={-3}
-            placeholderLabel="WORKSPACE"
-            placeholderSub="4:3 DESK SNAPSHOT"
-            caption="surabaya desk setup"
-          />
+          <ContactCodePolaroid variant="python" tilt={-3} />
         </div>
 
         {/* Center Notepad Contact Card */}
@@ -252,37 +245,16 @@ export function Contact() {
           </div>
         </motion.div>
 
-        {/* Right Flanking Polaroid (Desktop xl+) */}
+        {/* Right Flanking Code Polaroid — JSON (Desktop xl+) */}
         <div className="hidden pt-12 xl:col-span-3 xl:block">
-          <PolaroidFrame
-            aspectRatio="4/3"
-            tapeColor="mint"
-            tilt={3}
-            placeholderLabel="SHIPPING CODE"
-            placeholderSub="4:3 BUILD LOG"
-            caption="shipping late-night code"
-          />
+          <ContactCodePolaroid variant="json" tilt={3} />
         </div>
       </div>
 
-      {/* Compact Paired Polaroids Below Notepad on Mobile & Tablet (< xl) */}
-      <div className="mx-auto mt-8 grid max-w-[350px] grid-cols-2 gap-4 sm:max-w-md xl:hidden">
-        <PolaroidFrame
-          aspectRatio="4/3"
-          tapeColor="blue"
-          tilt={-2}
-          placeholderLabel="WORKSPACE"
-          placeholderSub="DESK SETUP"
-          caption="surabaya desk"
-        />
-        <PolaroidFrame
-          aspectRatio="4/3"
-          tapeColor="mint"
-          tilt={2}
-          placeholderLabel="SHIPPING CODE"
-          placeholderSub="BUILD LOG"
-          caption="late-night code"
-        />
+      {/* Responsive Paired Code Polaroids Below Notepad on Mobile & Tablet (< xl) */}
+      <div className="mx-auto mt-10 grid max-w-[320px] grid-cols-1 gap-6 sm:max-w-xl sm:grid-cols-2 xl:hidden">
+        <ContactCodePolaroid variant="python" tilt={-2} />
+        <ContactCodePolaroid variant="json" tilt={2} />
       </div>
     </SectionContainer>
   );
